@@ -6,6 +6,7 @@ import '@fontsource-variable/dm-sans'
 import '@fontsource-variable/space-grotesk'
 import './style.css'
 import {Catalogue} from './Catalogue'
+import {Bag,Coupons} from './Bag'
 import {StoreProvider,useShop} from './store'
 function App(){
  const {bill}=useShop()
@@ -23,6 +24,8 @@ function App(){
  <div id="content" tabIndex={-1}>
  <Routes>
  <Route path="/" element={<Catalogue/>}/>
+ <Route path="/bag" element={<Bag/>}/>
+ <Route path="/coupons" element={bill.count?<Coupons/>:<Navigate to="/bag" replace/>}/>
  <Route path="*" element={<Navigate to="/" replace/>}/>
  </Routes></div>
  <footer>By Sahil Khilari</footer>
