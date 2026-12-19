@@ -19,6 +19,107 @@ test.beforeEach(async ({ page }) => {
     if (m.type() === "error") throw new Error(m.text());
   });
 });
+test("moving a line saves it once, survives refresh and supports undo", async ({
+  page,
+}) => {
+  await add(page);
+  await btn(page, "Move to wishlist").click();
+  await expect(page.locator(".empty")).toBeVisible();
+  await btn(page, "Undo").click();
+  await expect(page.locator(".total")).toContainText("₹648");
+  await btn(page, "Move to wishlist").click();
+  await page.getByText("Browse prints").click();
+  await page.reload();
+  await btn(page, "Saved prints").click();
+  await expect(page.locator("article")).toHaveCount(1);
+  await expect(page.locator("article")).toContainText("Solar Drift");
+  await page.locator("article .primary").click();
+  await page.locator(".bagLink").click();
+  await btn(page, "Move to wishlist").click();
+  expect(
+    await page.evaluate(() => JSON.parse(localStorage.getItem("saved")!)),
+  ).toEqual([1]);
+});
+test("expand terms, copy and paste a coupon", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await add(page);
+  await page.locator(".couponLink a").click();
+  const terms = page.locator(".terms").first();
+  await terms.locator("summary").press("Enter");
+  await expect(terms.locator("ul")).toContainText("excluding delivery");
+  await terms.locator("summary").press("Enter");
+  await expect(terms.locator("ul")).toBeHidden();
+  await btn(page, "Copy FIRST100").click();
+  const value = await page.evaluate(() => navigator.clipboard.readText());
+  expect(value).toBe("FIRST100");
+  await page.getByLabel("Coupon code").fill(value);
+  await btn(page, "Apply").click();
+  await expect(page.locator(".total")).toContainText("₹548");
+});
+test("denied clipboard access selects the code for manual copying", async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(navigator, "clipboard", { value: undefined }),
+  );
+  await add(page);
+  await page.locator(".couponLink a").click();
+  await btn(page, "Copy ART15").click();
+  await expect(page.getByLabel("Coupon code")).toBeFocused();
+  await expect(page.getByLabel("Coupon code")).toHaveValue("ART15");
+  await btn(page, "Apply").click();
+  await expect(page.getByRole("alert")).toContainText("unlock");
+});
+test("saved cards require fresh CVV and chosen slot survives receipt reload", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await add(page);
+  await page.getByText("Checkout", { exact: true }).click();
+  const date = page.getByLabel("Delivery date");
+  await date.selectOption({ index: 2 });
+  const day = await date.inputValue();
+  await btn(page, "4 pm – 8 pm").click();
+  await page.getByText("Card", { exact: true }).click();
+  await btn(page, "Visa •••• 4261").click();
+  const pay = page.locator(".paybar button");
+  await expect(pay).toBeDisabled();
+  await page.getByLabel("Demo CVV").fill("789");
+  await expect(pay).toBeEnabled();
+  await btn(page, "Mastercard •••• 8032").click();
+  await expect(pay).toBeDisabled();
+  await page.getByLabel("Demo CVV").fill("765");
+  await pay.click();
+  await expect(page.locator(".receipt")).toContainText("Mastercard •••• 8032");
+  await page.reload();
+  await expect(page.locator(".success>p")).toContainText(
+    day + " · 4 pm – 8 pm IST",
+  );
+  expect(await page.evaluate(() => localStorage.getItem("lastMethod"))).toBe(
+    "Card",
+  );
+  await add(page);
+  await page.getByText("Checkout", { exact: true }).click();
+  await expect(page.getByRole("radio", { name: "Card" })).toBeChecked();
+  await expect(page.getByPlaceholder("123", { exact: true })).toHaveValue("");
+  await expect(pay).toBeDisabled();
+});
+test("remembered COD falls back to UPI if order is too large", async ({
+  page,
+}) => {
+  await add(page);
+  await page.getByText("Checkout", { exact: true }).click();
+  await page.getByText("Cash on delivery", { exact: true }).click();
+  await page.locator(".paybar button").click();
+  await expect(page.locator(".receipt")).toBeVisible();
+  await add(page);
+  for (let i = 0; i < 8; i++) await btn(page, "Increase Solar Drift").click();
+  await page.getByText("Checkout", { exact: true }).click();
+  await expect(page.getByRole("radio", { name: "UPI" })).toBeChecked();
+  await expect(
+    page.getByRole("radio", { name: "Cash on delivery" }),
+  ).toBeDisabled();
+});
 test("catalogue filters, search, saved and sorting", async ({ page }) => {
   await page.goto("/");
   const cards = page.locator("article");

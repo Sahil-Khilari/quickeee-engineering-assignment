@@ -6,7 +6,7 @@
     "dev": "vite",
     "build": "tsc && vite build --base=./",
     "preview": "vite preview",
-    "test": "vitest run src",
+    "test": "vitest run --root src",
     "e2e": "playwright test"
   },
   "dependencies": {
