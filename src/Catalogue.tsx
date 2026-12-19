@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Heart, Plus, Search, ArrowDownUp, Check } from "lucide-react";
 import { Print } from "./Print";
 import { products, sizes, price, money, type Product, type Size } from "./shop";
@@ -44,6 +44,75 @@ function Banner() {
     </section>
   );
 }
+const views = ["front", "room", "desk"] as const;
+
+function Gallery({ p, hovered }: { p: Product; hovered: boolean }) {
+  const [index, setIndex] = useState(0);
+  const [manual, setManual] = useState(false);
+  const start = useRef<{ x: number; y: number } | null>(null);
+  useEffect(() => {
+    if (!hovered) {
+      setIndex(0);
+      setManual(false);
+    }
+  }, [hovered]);
+  useEffect(() => {
+    if (!hovered || manual) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const timer = setInterval(() => {
+      if (!motion.matches && !document.hidden)
+        setIndex((i) => (i + 1) % views.length);
+    }, 2500);
+    return () => clearInterval(timer);
+  }, [hovered, manual]);
+  function advance(step: number) {
+    setManual(true);
+    setIndex((i) => (i + step + views.length) % views.length);
+  }
+  return (
+    <div className={styles.gallery} data-scene={views[index]}>
+      <Print id={p.id} decorative />
+      <button
+        type="button"
+        data-view={views[index]}
+        aria-label={
+          p.name +
+          ", " +
+          views[index] +
+          " view, " +
+          (index + 1) +
+          " of 3. Next view"
+        }
+        onClick={() => advance(1)}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+            e.preventDefault();
+            advance(e.key === "ArrowLeft" ? -1 : 1);
+          }
+        }}
+        onTouchStart={(e) => {
+          const t = e.touches[0];
+          start.current = { x: t.clientX, y: t.clientY };
+        }}
+        onTouchEnd={(e) => {
+          if (!start.current) return;
+          const t = e.changedTouches[0];
+          const dx = t.clientX - start.current.x,
+            dy = t.clientY - start.current.y;
+          start.current = null;
+          if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy))
+            advance(dx < 0 ? 1 : -1);
+        }}
+      >
+        <span className={styles.dots} aria-hidden="true">
+          {views.map((view, i) => (
+            <i key={view} className={index === i ? styles.active : undefined} />
+          ))}
+        </span>
+      </button>
+    </div>
+  );
+}
 function Card({
   p,
   saved,
@@ -55,9 +124,18 @@ function Card({
 }) {
   const { dispatch, notify } = useShop();
   const [size, setSize] = useState<Size>("A4");
+  const [hovered, setHovered] = useState(false);
   const { mrp, sale, discount } = price(p, size);
   return (
-    <article className={styles.card}>
+    <article
+      className={styles.card}
+      onPointerEnter={(e) => {
+        if (e.pointerType === "mouse") setHovered(true);
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType === "mouse") setHovered(false);
+      }}
+    >
       <div
         className={styles.wall}
         style={{
@@ -66,7 +144,7 @@ function Card({
           ],
         }}
       >
-        <Print id={p.id} />
+        <Gallery p={p} hovered={hovered} />
         <button
           className={styles.like}
           aria-label={"Save " + p.name}

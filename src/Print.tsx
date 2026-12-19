@@ -364,11 +364,18 @@ const renderers: Record<string, (id: number) => ReactNode> = {
   Travel: landscape,
   Botanical: leaves,
 };
-export function Print({ id }: { id: number }) {
+export function Print({
+  id,
+  decorative = false,
+}: {
+  id: number;
+  decorative?: boolean;
+}) {
   const p = product(id);
   return (
     <svg
       className="print"
+      aria-hidden={decorative}
       role="img"
       aria-label={p.name + " print"}
       viewBox="0 0 400 560"

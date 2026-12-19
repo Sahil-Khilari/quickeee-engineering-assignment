@@ -120,6 +120,60 @@ test("remembered COD falls back to UPI if order is too large", async ({
     page.getByRole("radio", { name: "Cash on delivery" }),
   ).toBeDisabled();
 });
+test("hover waits before cycling, resets on exit and supports manual views", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const gallery = page.locator("[data-view]").first();
+  await expect(page.locator("[data-view]")).toHaveCount(16);
+  await gallery.hover();
+  await page.waitForTimeout(1750);
+  await expect(gallery).toHaveAttribute("data-view", "front");
+  await expect(gallery).toHaveAttribute("data-view", "room", { timeout: 1800 });
+  await expect(gallery).toHaveAttribute("data-view", "desk", { timeout: 3500 });
+  await page.mouse.move(0, 0);
+  await expect(gallery).toHaveAttribute("data-view", "front");
+  await gallery.press("ArrowLeft");
+  await expect(gallery).toHaveAttribute("data-view", "desk");
+  await gallery.press("Enter");
+  await expect(gallery).toHaveAttribute("data-view", "front");
+});
+test("reduced motion disables automatic cycling", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const gallery = page.locator("[data-view]").first();
+  await gallery.hover();
+  await page.waitForTimeout(2800);
+  await expect(gallery).toHaveAttribute("data-view", "front");
+  await gallery.click();
+  await expect(gallery).toHaveAttribute("data-view", "room");
+});
+test.describe("mobile gallery", () => {
+  test.use({ hasTouch: true, viewport: { width: 360, height: 800 } });
+  test("tap and horizontal swipe change only the active print", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const galleries = page.locator("[data-view]");
+    const first = galleries.first();
+    await first.tap();
+    await expect(first).toHaveAttribute("data-view", "room");
+    const box = (await first.boundingBox())!;
+    const session = await page.context().newCDPSession(page);
+    for (const [i, type] of (
+      ["touchStart", "touchMove", "touchEnd"] as const
+    ).entries()) {
+      await session.send("Input.dispatchTouchEvent", {
+        type,
+        touchPoints:
+          i === 2 ? [] : [{ x: box.x + 110 - i * 80, y: box.y + 90 }],
+      });
+    }
+    await expect(first).toHaveAttribute("data-view", "desk");
+    await expect(galleries.nth(1)).toHaveAttribute("data-view", "front");
+    await expect(page.locator(".bagLink b")).toHaveText("0");
+  });
+});
 test("catalogue filters, search, saved and sorting", async ({ page }) => {
   await page.goto("/");
   const cards = page.locator("article");
