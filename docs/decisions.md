@@ -8,6 +8,8 @@ The storefront borrows its warm paper colour and vermilion accent from the first
 
 ## Keeping the numbers consistent
 
+The bag uses the same ranked offers as the coupon list to advertise the best available saving. The orange ticket sits above the items on mobile so a long bag cannot hide it. Once applied, the green ticket displays the actual saving. During address edits, the mobile pay bar collapses to a total so both form actions stay visible.
+
 A bag line is identified by product ID and print size. Changing to a size already in the bag merges quantities. The reducer also drops an offer if the edited bag no longer qualifies.
 
 The JSON catalogue lists A4 prices in whole rupees. A3 costs 1.5 times as much and A2 costs twice as much. The price helper converts each variant to integer paise. A percentage coupon rounds once to the closest paise, with half rounded up. The same calculation supplies the bag, checkout and receipt amount.
@@ -18,6 +20,8 @@ The JSON catalogue lists A4 prices in whole rupees. A3 costs 1.5 times as much a
 - Cash on delivery depends on the final payable amount, strictly below ₹5,000.
 
 ## State, privacy and testing
+
+The payment dialog animates the first selected print coming out of an Offprint press. It holds a snapshot of the artwork ID and total until navigation completes, so clearing the bag cannot flash an empty summary. Only the receipt shows the confirmation stamp. Reduced motion keeps the artwork still.
 
 Local storage keeps product selections, the coupon code, saved print IDs and the last successful payment method. If a remembered cash-on-delivery choice becomes unavailable, checkout starts on UPI. Prices are recomputed on reload. The two masked card labels are fictional fixtures. The shopper must enter a fresh demo CVV each time.
 

@@ -28,7 +28,7 @@ The live demo uses a manual Vercel deployment of `dist/`. To publish changes, re
 
 ## Verification
 
-The submitted build passed 7 unit tests and 22 Playwright tests. All 22 browser tests also passed against the live site. Set `TEST_LIVE=1` before running `npm run e2e` to repeat the production checks. The browser suite covers the five screens at 360, 390, 430, 768, 1024 and 1440 CSS pixels. Separate checks on the public deployment exercised keyboard activation, a coupon, payment, receipt refresh and return to the catalogue at 390 and 1440 pixels.
+The submitted build passed 7 unit tests and 25 Playwright tests. All 25 browser tests also passed against the live site. Set `TEST_LIVE=1` before running `npm run e2e` to repeat the production checks. The browser suite covers the five screens at 360, 390, 430, 768, 1024 and 1440 CSS pixels. Separate checks on the public deployment exercised keyboard activation, a coupon, payment, receipt refresh and return to the catalogue at 390 and 1440 pixels.
 
 ## Try the flow
 

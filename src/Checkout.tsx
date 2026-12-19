@@ -257,7 +257,13 @@ export function Checkout() {
   const [expiry, setExpiry] = useState("");
   const [cvv, setCvv] = useState("");
   const [name, setName] = useState("");
-  const [busy, setBusy] = useState(false);
+  // Keep the preview visible while the bag clears and the receipt route loads.
+  const [pending, setPending] = useState<{
+    id: number;
+    amount: number;
+    cod: boolean;
+  } | null>(null);
+  const busy = pending !== null;
   const [failed, setFailed] = useState(false);
   const timer = useRef<number | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -286,12 +292,16 @@ export function Checkout() {
   const ready = valid[method] && !busy && !editing;
   function pay() {
     if (!ready || timer.current !== undefined) return;
-    setBusy(true);
+    setPending({
+      id: bag.lines[0].id,
+      amount: bill.total,
+      cod: method === "Cash on delivery",
+    });
     setFailed(false);
     timer.current = window.setTimeout(() => {
       timer.current = undefined;
       if (method === "UPI" && upi.toLowerCase() === "fail@upi") {
-        setBusy(false);
+        setPending(null);
         setFailed(true);
         return;
       }
@@ -515,13 +525,7 @@ export function Checkout() {
           </div>
         </aside>
       </div>
-      {busy && bag.lines.length > 0 && (
-        <PrintPress
-          id={bag.lines[0].id}
-          amount={bill.total}
-          cod={method === "Cash on delivery"}
-        />
-      )}
+      {pending && <PrintPress {...pending} />}
     </main>
   );
 }
