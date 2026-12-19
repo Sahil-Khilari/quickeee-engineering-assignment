@@ -5,7 +5,7 @@
 .heading a{width:fit-content;margin-bottom:22px;font-size:14px}
 .columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(335px,37%);gap:5%;align-items:start}
 .panel{background:white;border:1px solid var(--line);border-radius:14px;padding:26px}
-aside{position:sticky;top:20px}
+aside{position:sticky;top:100px}
 .delivery{padding:16px;border-radius:8px;background:#e5eedf;color:#224831;font-weight:600}
 .line{display:grid;grid-template-columns:112px 1fr 40px;align-items:center;gap:22px;padding:26px 0;border-bottom:1px solid var(--line)}
 .line .print{border:3px solid var(--ink);box-shadow:2px 4px 10px #0002}

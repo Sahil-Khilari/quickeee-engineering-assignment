@@ -27,7 +27,7 @@ function App(){
  <Routes>
  <Route path="/" element={<Catalogue/>}/>
  <Route path="/bag" element={<Bag/>}/>
- <Route path="/checkout" element={bill.count?<Checkout/>:<Navigate to="/bag" replace/>}/>
+ <Route path="/checkout" element={<Checkout/>}/>
  <Route path="/success" element={<Success/>}/>
  <Route path="/coupons" element={bill.count?<Coupons/>:<Navigate to="/bag" replace/>}/>
  <Route path="*" element={<Navigate to="/" replace/>}/>

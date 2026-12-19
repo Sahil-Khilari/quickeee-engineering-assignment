@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState,type ReactNode} from 'react'
-import {useNavigate} from 'react-router-dom'
+import {Navigate,useNavigate} from 'react-router-dom'
 import {CreditCard,Smartphone,Landmark,Banknote,MapPin,LockKeyhole,LoaderCircle} from 'lucide-react'
 import {useShop} from './store'
 import {money,product,key} from './shop'
@@ -69,6 +69,8 @@ export function Checkout(){
  const [failed,setFailed]=useState(false)
  const timer=useRef<number|undefined>(undefined)
  useEffect(()=>()=>clearTimeout(timer.current),[])
+ // Payment clears the bag just before the router displays the receipt.
+ if(!bill.count&&!busy)return <Navigate to="/bag" replace/>
  const brand=network(number)
  const issues={
  upi:validUpi(upi)||app?'':'Enter a UPI ID like demo@upi.',

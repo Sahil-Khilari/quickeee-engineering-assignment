@@ -60,7 +60,7 @@ export function Catalogue(){
  <div className={styles.tools}>
  <div className={styles.filters}>{collections.map(c=><button key={c} aria-pressed={filter===c} onClick={()=>setFilter(c)}>{c}</button>)}</div>
  <div className={styles.controls}>
- <label><Search size={17}/><input type="search" aria-label="Search prints" placeholder="Search prints" value={query} onChange={e=>setQuery(e.target.value)}/></label>
+ <label><Search size={17}/><input type="search" aria-label="Search prints" placeholder="Search" value={query} onChange={e=>setQuery(e.target.value)}/></label>
  <button aria-label="Saved prints" aria-pressed={only} onClick={()=>setOnly(!only)}>{only?<Check size={16}/>:<Heart size={16}/>} {saved.length||''}</button>
  <label><ArrowDownUp size={16}/><select aria-label="Sort prints" value={sort} onChange={e=>setSort(e.target.value)}><option>Featured</option><option value="low">Price ↑</option><option value="high">Price ↓</option><option value="discount">Discount</option></select></label>
  </div></div>
