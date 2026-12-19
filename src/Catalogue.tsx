@@ -108,36 +108,17 @@ function Card({
     </article>
   );
 }
-function savedIds(): number[] {
-  try {
-    const ids = JSON.parse(localStorage.getItem("saved") || "[]");
-    return Array.isArray(ids) ? ids : [];
-  } catch {
-    return [];
-  }
-}
 export function Catalogue() {
   const [filter, setFilter] = useState(collections[0]);
   const [sort, setSort] = useState("Featured");
   const [query, setQuery] = useState("");
-  const [saved, setSaved] = useState(savedIds);
+  const { saved, savePrint } = useShop();
   const [only, setOnly] = useState(false);
   const [loading, setLoading] = useState(true);
   useEffect(() => {
     const t = setTimeout(() => setLoading(false), 250);
     return () => clearTimeout(t);
   }, []);
-  function toggle(id: number) {
-    const next = saved.includes(id)
-      ? saved.filter((x) => x !== id)
-      : [...saved, id];
-    setSaved(next);
-    try {
-      localStorage.setItem("saved", JSON.stringify(next));
-    } catch {
-      /* Session only */
-    }
-  }
   const list = products.filter(
     (p) =>
       (filter === collections[0] || p.category === filter) &&
@@ -213,7 +194,7 @@ export function Catalogue() {
               key={p.id}
               p={p}
               saved={saved.includes(p.id)}
-              toggle={() => toggle(p.id)}
+              toggle={() => savePrint(p.id, !saved.includes(p.id))}
             />
           ))}
         </div>

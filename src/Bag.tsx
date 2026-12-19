@@ -8,6 +8,8 @@ import {
   TicketPercent,
   Truck,
   ShoppingBag,
+  Heart,
+  Copy,
 } from "lucide-react";
 import { useState } from "react";
 import { useShop } from "./store";
@@ -71,7 +73,7 @@ export function Summary() {
   );
 }
 export function Bag() {
-  const { bag, bill, dispatch, notify } = useShop();
+  const { bag, bill, dispatch, notify, saved, savePrint } = useShop();
   if (!bill.count)
     return (
       <main className="empty">
@@ -154,6 +156,19 @@ export function Bag() {
                       </button>
                     </div>
                   </div>
+                  <button
+                    className="move"
+                    onClick={() => {
+                      savePrint(p.id, true);
+                      dispatch({ type: "edit", line: l, change: { qty: 0 } });
+                      notify(p.name + " moved to wishlist", () => {
+                        if (!saved.includes(p.id)) savePrint(p.id, false);
+                        dispatch({ type: "add", line: l });
+                      });
+                    }}
+                  >
+                    <Heart size={16} /> Move to wishlist
+                  </button>
                 </div>
                 <button
                   aria-label={"Remove " + p.name}
@@ -197,6 +212,21 @@ export function Coupons() {
   const [code, setCode] = useState(""),
     [error, setError] = useState("");
   const navigate = useNavigate();
+  async function copyCode(value: string) {
+    try {
+      await navigator.clipboard.writeText(value);
+      notify(value + " copied");
+    } catch {
+      setCode(value);
+      setError("");
+      const field = document.querySelector<HTMLInputElement>(".manual input");
+      requestAnimationFrame(() => {
+        field?.focus();
+        field?.select();
+      });
+      notify("Clipboard unavailable. Code selected for manual copying.");
+    }
+  }
   const available = offers
     .filter((o) => !reason(o, bill.subtotal))
     .sort((a, b) => saving(b, bill.subtotal) - saving(a, bill.subtotal));
@@ -255,7 +285,15 @@ export function Coupons() {
           {list.map((o) => (
             <article className="panel offer" key={o.code}>
               <div>
-                <strong>{o.code}</strong>{" "}
+                <button
+                  className="copyCode"
+                  aria-label={"Copy " + o.code}
+                  onClick={() => copyCode(o.code)}
+                >
+                  <strong>
+                    {o.code} <Copy size={15} />
+                  </strong>
+                </button>{" "}
                 {available[0] === o && <small>Best offer</small>}
                 <h3>{o.title}</h3>
                 <p>
@@ -271,6 +309,28 @@ export function Coupons() {
                     timeZone: "Asia/Kolkata",
                   })}
                 </p>
+                <details className="terms">
+                  <summary>Offer terms</summary>
+                  <ul>
+                    <li>
+                      Spend at least {money(o.min * 100)} after print discounts,
+                      excluding delivery.
+                    </li>
+                    <li>
+                      {o.cap
+                        ? "Save " +
+                          o.value +
+                          "% of the subtotal, capped at " +
+                          money(o.cap * 100) +
+                          "."
+                        : "Save " + money(o.value * 100) + " once per order."}
+                    </li>
+                    <li>
+                      Replaces any current coupon. Valid until the end of the
+                      expiry date in India.
+                    </li>
+                  </ul>
+                </details>
               </div>
               {i ? (
                 <b>{reason(o, bill.subtotal)}</b>

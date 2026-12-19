@@ -24,6 +24,8 @@ export type Order = {
   time: number;
 };
 type Store = {
+  saved: number[];
+  savePrint: (id: number, save: boolean) => void;
   bag: Bag;
   bill: ReturnType<typeof totals>;
   dispatch: Dispatch<Action>;
@@ -55,6 +57,26 @@ function lastOrder() {
   return null;
 }
 export function StoreProvider({ children }: { children: ReactNode }) {
+  const [saved, setSaved] = useState<number[]>(() => {
+    try {
+      const ids = JSON.parse(localStorage.getItem("saved") || "[]");
+      return Array.isArray(ids) ? ids.filter(Number.isInteger) : [];
+    } catch {
+      return [];
+    }
+  });
+  function savePrint(id: number, save: boolean) {
+    setSaved((ids) =>
+      save ? Array.from(new Set([...ids, id])) : ids.filter((x) => x !== id),
+    );
+  }
+  useEffect(() => {
+    try {
+      localStorage.setItem("saved", JSON.stringify(saved));
+    } catch {
+      /* Keep the wishlist in memory. */
+    }
+  }, [saved]);
   const [bag, dispatch] = useReducer(reducer, null, readBag);
   const [order, setOrder] = useState(lastOrder);
   const [notice, setNotice] = useState<{ text: string; undo?: () => void }>();
@@ -101,7 +123,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     dispatch({ type: "clear" });
   }
   return (
-    <Context.Provider value={{ bag, bill, dispatch, notify, order, complete }}>
+    <Context.Provider
+      value={{ saved, savePrint, bag, bill, dispatch, notify, order, complete }}
+    >
       {children}
       <div role="status" aria-live="polite">
         {notice && (

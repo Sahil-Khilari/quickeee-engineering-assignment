@@ -226,3 +226,30 @@ aside {
     padding: 14px;
   }
 }
+.move,
+.terms summary {
+  color: #a63313;
+  font-size: 14px;
+  min-height: 36px;
+  margin-top: 6px;
+}
+.copyCode strong,
+.terms summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.terms summary {
+  display: list-item;
+  line-height: 36px;
+}
+.terms ul {
+  padding-left: 20px;
+  margin: 0;
+  line-height: 1.6;
+  font-size: 14px;
+  max-width: 46ch;
+}
+.offer .copyCode {
+  min-height: 40px;
+}
