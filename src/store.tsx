@@ -1,43 +1,125 @@
-import {createContext,useContext,useState,useReducer,useEffect,useRef,type ReactNode,type Dispatch} from 'react'
-import {totals,reducer,restore,type Action,type Bag,type Line} from './shop'
-export type Order={id:string,lines:Line[],amount:number,method:string,time:number}
-type Store={bag:Bag,bill:ReturnType<typeof totals>,dispatch:Dispatch<Action>,notify:(text:string,undo?:()=>void)=>void,order:Order|null,complete:(method:string)=>void}
-const Context=createContext<Store>(null!)
-export const useShop=()=>useContext(Context)
-function readBag(){
- try{return restore(localStorage.getItem('prints'))}catch{return restore(null)}
+import {
+  createContext,
+  useContext,
+  useState,
+  useReducer,
+  useEffect,
+  useRef,
+  type ReactNode,
+  type Dispatch,
+} from "react";
+import {
+  totals,
+  reducer,
+  restore,
+  type Action,
+  type Bag,
+  type Line,
+} from "./shop";
+export type Order = {
+  id: string;
+  lines: Line[];
+  amount: number;
+  method: string;
+  time: number;
+};
+type Store = {
+  bag: Bag;
+  bill: ReturnType<typeof totals>;
+  dispatch: Dispatch<Action>;
+  notify: (text: string, undo?: () => void) => void;
+  order: Order | null;
+  complete: (method: string) => void;
+};
+const Context = createContext<Store>(null!);
+export const useShop = () => useContext(Context);
+function readBag() {
+  try {
+    return restore(localStorage.getItem("prints"));
+  } catch {
+    return restore(null);
+  }
 }
-function lastOrder(){
- try{
- const o=JSON.parse(sessionStorage.getItem('receipt')||'null')
- if(o?.id&&typeof o.amount==='number'&&restore(JSON.stringify(o)).lines.length===o.lines.length)return o as Order
- }catch{/* Storage is optional. */}
- return null
+function lastOrder() {
+  try {
+    const o = JSON.parse(sessionStorage.getItem("receipt") || "null");
+    if (
+      o?.id &&
+      typeof o.amount === "number" &&
+      restore(JSON.stringify(o)).lines.length === o.lines.length
+    )
+      return o as Order;
+  } catch {
+    /* Storage is optional. */
+  }
+  return null;
 }
-export function StoreProvider({children}:{children:ReactNode}){
- const [bag,dispatch]=useReducer(reducer,null,readBag)
- const [order,setOrder]=useState(lastOrder)
- const [notice,setNotice]=useState<{text:string,undo?:()=>void}>()
- const bill=totals(bag)
- const last=useRef(bag)
- function notify(text:string,undo?:()=>void){setNotice({text,undo})}
- useEffect(()=>{
- if(!notice)return
- const timer=setTimeout(()=>setNotice(undefined),4000)
- return ()=>clearTimeout(timer)
- },[notice])
- useEffect(()=>{
- if(last.current.code&&!bag.code&&last.current.lines!==bag.lines&&bag.lines.length)notify('Offer removed. Minimum spend no longer met.')
- last.current=bag
- try{localStorage.setItem('prints',JSON.stringify(bag))}catch{notify('Storage unavailable. Bag saved for this visit only.')}
- },[bag])
- function complete(method:string){
- const time=Date.now()
- const snapshot={id:'OP-'+time.toString(36).toUpperCase(),time,method,amount:bill.total,lines:bag.lines}
- setOrder(snapshot)
- try{sessionStorage.setItem('receipt',JSON.stringify(snapshot))}catch{/* Keep this receipt in memory. */}
- dispatch({type:'clear'})
- }
- return <Context.Provider value={{bag,bill,dispatch,notify,order,complete}}>{children}
- <div role="status" aria-live="polite">{notice&&<div className="toast">{notice.text}{notice.undo&&<button onClick={()=>{notice.undo?.();setNotice(undefined)}}>Undo</button>}</div>}</div></Context.Provider>
+export function StoreProvider({ children }: { children: ReactNode }) {
+  const [bag, dispatch] = useReducer(reducer, null, readBag);
+  const [order, setOrder] = useState(lastOrder);
+  const [notice, setNotice] = useState<{ text: string; undo?: () => void }>();
+  const bill = totals(bag);
+  const last = useRef(bag);
+  function notify(text: string, undo?: () => void) {
+    setNotice({ text, undo });
+  }
+  useEffect(() => {
+    if (!notice) return;
+    const timer = setTimeout(() => setNotice(undefined), 4000);
+    return () => clearTimeout(timer);
+  }, [notice]);
+  useEffect(() => {
+    if (
+      last.current.code &&
+      !bag.code &&
+      last.current.lines !== bag.lines &&
+      bag.lines.length
+    )
+      notify("Offer removed. Minimum spend no longer met.");
+    last.current = bag;
+    try {
+      localStorage.setItem("prints", JSON.stringify(bag));
+    } catch {
+      notify("Storage unavailable. Bag saved for this visit only.");
+    }
+  }, [bag]);
+  function complete(method: string) {
+    const time = Date.now();
+    const snapshot = {
+      id: "OP-" + time.toString(36).toUpperCase(),
+      time,
+      method,
+      amount: bill.total,
+      lines: bag.lines,
+    };
+    setOrder(snapshot);
+    try {
+      sessionStorage.setItem("receipt", JSON.stringify(snapshot));
+    } catch {
+      /* Keep this receipt in memory. */
+    }
+    dispatch({ type: "clear" });
+  }
+  return (
+    <Context.Provider value={{ bag, bill, dispatch, notify, order, complete }}>
+      {children}
+      <div role="status" aria-live="polite">
+        {notice && (
+          <div className="toast">
+            {notice.text}
+            {notice.undo && (
+              <button
+                onClick={() => {
+                  notice.undo?.();
+                  setNotice(undefined);
+                }}
+              >
+                Undo
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+    </Context.Provider>
+  );
 }

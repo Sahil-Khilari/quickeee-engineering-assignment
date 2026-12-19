@@ -1,30 +1,188 @@
-.stack,.details,.fields,.details label,.fields label{display:grid;gap:16px;min-width:0}
-.address h2,.method>label,.links,.picks{display:flex;align-items:center;gap:12px}
-.address h2{margin-bottom:20px}
-.address p,.payments p,details p{font-size:15px;line-height:1.55;margin:6px 0}
-.address select{width:100%}
-.links{margin-top:16px;gap:24px;font-size:14px;color:#a63313}
-.fields{grid-template-columns:repeat(2,minmax(0,1fr))}
-.fields label,.details label{gap:6px;font-size:14px;font-weight:600}
-.span{grid-column:1/-1}
-.payments>p{color:var(--muted);margin:10px 0 20px}
-.method{border-top:1px solid var(--line)}
-.method>label{font-weight:650;cursor:pointer;min-height:60px}
-.method>label:has(:disabled){color:var(--muted)}
-.method input[type=radio]{min-height:20px;width:18px;margin:0;accent-color:#ba3617}
-.details{padding-bottom:22px}
-.picks{gap:8px;flex-wrap:wrap}
-.picks button{min-height:42px;font-size:14px;border:1px solid var(--line);padding:0 14px;border-radius:8px}
-.picks button[aria-pressed=true]{background:#fdefe6;color:#942d0d;border-color:#be431a}
-details{margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font-weight:650}
-.processing{position:fixed;inset:0;background:#faf9f5ee;display:grid;place-content:center;justify-items:center;gap:16px;font-weight:650;z-index:10}
-.processing svg{animation:spin 1s infinite linear}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media(max-width:820px){
-.checkout{padding-bottom:155px}
-.paybar{position:fixed;bottom:28px;left:0;right:0;padding:10px 5%;background:white;box-shadow:0 -5px 20px #0001;z-index:4}
-.paybar button{margin:0}
-.paybar p{margin:0 0 8px}
-.checkout input,.checkout select{font-size:16px;scroll-margin-bottom:155px}
+.stack,
+.details,
+.fields,
+.details label,
+.fields label {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.address h2,
+.method > label,
+.links,
+.picks {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.address h2 {
+  margin-bottom: 20px;
+}
+.address p,
+.payments p,
+details p {
+  font-size: 15px;
+  line-height: 1.55;
+  margin: 6px 0;
+}
+.address select {
+  width: 100%;
+}
+.links {
+  margin-top: 16px;
+  gap: 24px;
+  font-size: 14px;
+  color: #a63313;
+}
+.fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.fields label,
+.details label {
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.span {
+  grid-column: 1/-1;
+}
+.payments > p {
+  color: var(--muted);
+  margin: 10px 0 20px;
+}
+.method {
+  border-top: 1px solid var(--line);
+}
+.method > label {
+  font-weight: 650;
+  cursor: pointer;
+  min-height: 60px;
+}
+.method > label:has(:disabled) {
+  color: var(--muted);
+}
+.method input[type="radio"] {
+  min-height: 20px;
+  width: 18px;
+  margin: 0;
+  accent-color: #ba3617;
+}
+.details {
+  padding-bottom: 22px;
+}
+.picks {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.picks button {
+  min-height: 42px;
+  font-size: 14px;
+  border: 1px solid var(--line);
+  padding: 0 14px;
+  border-radius: 8px;
+}
+.picks button[aria-pressed="true"] {
+  background: #fdefe6;
+  color: #942d0d;
+  border-color: #be431a;
+}
+.miniBag {
+  max-height: 180px;
+  overflow: auto;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+}
+.miniBag > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+.miniBag > div + div {
+  margin-top: 12px;
+}
+.miniBag span {
+  margin-left: auto;
+}
+.miniBag .print {
+  width: 36px;
+}
+.mobileSummary {
+  display: none;
+}
+@media (min-width: 821px) {
+  .checkout aside {
+    max-height: calc(100dvh - 140px);
+    overflow: auto;
+  }
+  .checkout .paybar {
+    position: sticky;
+    bottom: -26px;
+    background: white;
+    padding-bottom: 12px;
+  }
+}
+summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.processing {
+  position: fixed;
+  inset: 0;
+  background: #faf9f5ee;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  font-weight: 650;
+  z-index: 10;
+}
+.processing svg {
+  animation: spin 1s infinite linear;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 820px) {
+  .checkout {
+    padding-bottom: 190px;
+  }
+  .mobileSummary {
+    display: block;
+    text-align: center;
+    font-size: 14px;
+    max-height: 45dvh;
+    overflow: auto;
+  }
+  .mobileSummary summary {
+    padding: 4px 0 12px;
+  }
+  .mobileSummary .summary {
+    padding: 10px 0 16px;
+    text-align: left;
+  }
+  .paybar {
+    position: fixed;
+    bottom: 28px;
+    left: 0;
+    right: 0;
+    padding: 10px 5%;
+    background: white;
+    box-shadow: 0 -5px 20px #0001;
+    z-index: 4;
+  }
+  .paybar button {
+    margin: 0;
+  }
+  .paybar p {
+    margin: 0 0 8px;
+  }
+  .checkout input,
+  .checkout select {
+    font-size: 16px;
+    scroll-margin-bottom: 155px;
+  }
 }

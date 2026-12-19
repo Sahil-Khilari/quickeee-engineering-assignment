@@ -1,34 +1,287 @@
-.banner{background:#f4e8cd;position:relative;isolation:isolate;overflow:hidden;border-radius:12px}
-.banner div{padding:clamp(32px,4vw,68px)}
-.banner svg{position:absolute;right:0;bottom:0;width:54%;height:100%;z-index:-1}
-.banner h1{font-size:clamp(44px,5.7vw,94px);margin:12px 0 8px}
-.banner h1 span{color:var(--red)}
-.banner p{margin:0;font-size:clamp(15px,1.3vw,21px)}
-.tools,.controls,.filters,.actions,.controls label,.actions div{display:flex;align-items:center;gap:8px}
-.tools,.actions{justify-content:space-between}
-.tools{margin:32px 0 24px;flex-wrap:wrap;gap:14px}
-.filters button,.controls label,.controls button{border:1px solid var(--line);padding:0 16px;min-height:42px;border-radius:30px;font-size:14px;font-weight:600}
-.controls label{padding:0 12px}
-.controls input,.controls select{border:none;background:none;min-height:40px;width:112px;padding:0;min-width:0}
-.controls select{width:92px}
-.tools button[aria-pressed=true],.actions div button[aria-pressed=true]{background:var(--ink);color:white}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:42px 24px}
-.wall{aspect-ratio:1/1.14;display:grid;place-items:center;position:relative;border-radius:9px;background:linear-gradient(120deg,#fff3,transparent 50%,#40321c12),#eee;margin-bottom:18px;overflow:hidden}
-.wall:after{content:'';position:absolute;inset:0;background:linear-gradient(125deg,transparent 25%,#fff2 32%,transparent 45%,#fff1 46%,transparent 56%);pointer-events:none}
-.wall :global(.print){width:62%;border:5px solid #292522;box-shadow:1px 2px 1px #1119,5px 9px 13px #281b123d,14px 19px 28px #281b1221;transition:transform .35s}
-.wall:hover :global(.print){transform:scale(1.055)}
-.like{position:absolute;top:12px;right:12px;background:var(--paper);width:38px;height:38px;border-radius:50%;z-index:1}
-.like[aria-pressed=true]{color:#c22e11}
-.card h2{margin:4px 0 7px;font-size:24px}
-.card small{color:var(--muted)}
-.actions{margin-top:16px}
-.actions div{gap:0}
-.actions button{height:40px;min-width:37px;border-radius:6px;font-size:13px}
-.actions div button{border:1px solid var(--line);border-radius:0}
-.actions div button:first-child{border-radius:6px 0 0 6px}
-.actions div button:last-child{border-radius:0 6px 6px 0}
-.actions :global(.primary){min-height:40px;padding:0 13px;gap:4px}
-@media(max-width:1220px){.actions span{display:none}.grid{gap:32px 18px}}
-@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.banner svg{height:80%}}
-@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}.tools{margin:20px 0}.filters{overflow:auto;scrollbar-width:none;padding:4px;margin:-4px;max-width:calc(100% + 8px)}.filters button{white-space:nowrap;padding:0 13px}.controls{width:100%}.controls label:first-child{flex:1;min-width:0}.controls input{width:100%}.banner svg{width:52%;height:65%}.banner div{padding:26px}.banner p{max-width:185px}.actions{flex-wrap:wrap}.actions :global(.primary),.actions div{flex:auto}.actions div button{flex:1}.wall :global(.print){border-width:3px}.like{top:5px;right:5px;width:34px;height:34px}}
-@media(max-width:550px){.banner div{padding:22px 18px 108px}.banner svg{width:100%;height:115px}.banner h1{font-size:clamp(34px,10vw,52px);margin:6px 0}.banner p{font-size:13px;max-width:none}.card h2{font-size:20px}.actions span{display:inline}.actions{margin-top:10px}.wall{margin-bottom:10px}.controls label{padding:0 9px}.controls button{padding:0 12px}}
+.banner {
+  background: #f4e8cd;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.banner div {
+  padding: clamp(32px, 4vw, 68px);
+}
+.banner svg {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 54%;
+  height: 100%;
+  z-index: -1;
+}
+.banner h1 {
+  font-size: clamp(44px, 5.7vw, 94px);
+  margin: 12px 0 8px;
+}
+.banner h1 span {
+  color: var(--red);
+}
+.banner p {
+  margin: 0;
+  font-size: clamp(15px, 1.3vw, 21px);
+}
+.tools,
+.controls,
+.filters,
+.actions,
+.controls label,
+.actions div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tools,
+.actions {
+  justify-content: space-between;
+}
+.tools {
+  margin: 32px 0 24px;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.filters button,
+.controls label,
+.controls button {
+  border: 1px solid var(--line);
+  padding: 0 16px;
+  min-height: 42px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.controls label {
+  padding: 0 12px;
+}
+.controls input,
+.controls select {
+  border: none;
+  background: none;
+  min-height: 40px;
+  width: 112px;
+  padding: 0;
+  min-width: 0;
+}
+.controls select {
+  width: 92px;
+}
+.tools button[aria-pressed="true"],
+.actions div button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 42px 24px;
+}
+.wall {
+  aspect-ratio: 1/1.14;
+  display: grid;
+  place-items: center;
+  position: relative;
+  border-radius: 9px;
+  background: linear-gradient(120deg, #fff3, transparent 50%, #40321c12), #eee;
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+.wall:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    125deg,
+    transparent 25%,
+    #fff2 32%,
+    transparent 45%,
+    #fff1 46%,
+    transparent 56%
+  );
+  pointer-events: none;
+}
+.wall :global(.print) {
+  width: 62%;
+  border: 5px solid #292522;
+  box-shadow:
+    1px 2px 1px #1119,
+    5px 9px 13px #281b123d,
+    14px 19px 28px #281b1221;
+  transition: transform 0.35s;
+}
+.wall:hover :global(.print) {
+  transform: scale(1.055);
+}
+.like {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--paper);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  z-index: 1;
+}
+.like[aria-pressed="true"] {
+  color: #c22e11;
+}
+.card h2 {
+  margin: 4px 0 7px;
+  font-size: 24px;
+}
+.card small {
+  color: var(--muted);
+}
+.grid[role="status"] .wall {
+  animation: load 1s alternate infinite;
+}
+@keyframes load {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.actions {
+  margin-top: 16px;
+}
+.actions div {
+  gap: 0;
+}
+.actions button {
+  height: 40px;
+  min-width: 37px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+.actions div button {
+  border: 1px solid var(--line);
+  border-radius: 0;
+}
+.actions div button:first-child {
+  border-radius: 6px 0 0 6px;
+}
+.actions div button:last-child {
+  border-radius: 0 6px 6px 0;
+}
+.actions :global(.primary) {
+  min-height: 40px;
+  padding: 0 13px;
+  gap: 4px;
+}
+@media (max-width: 1220px) {
+  .actions span {
+    display: none;
+  }
+  .grid {
+    gap: 32px 18px;
+  }
+}
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .banner svg {
+    height: 80%;
+  }
+}
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 14px;
+  }
+  .tools {
+    margin: 20px 0;
+  }
+  .filters {
+    overflow: auto;
+    scrollbar-width: none;
+    padding: 4px;
+    margin: -4px;
+    max-width: calc(100% + 8px);
+  }
+  .filters button {
+    white-space: nowrap;
+    padding: 0 13px;
+  }
+  .controls {
+    width: 100%;
+  }
+  .controls label:first-child {
+    flex: 1;
+    min-width: 0;
+  }
+  .controls input {
+    width: 100%;
+  }
+  .banner svg {
+    width: 52%;
+    height: 65%;
+  }
+  .banner div {
+    padding: 26px;
+  }
+  .banner p {
+    max-width: 185px;
+  }
+  .actions {
+    flex-wrap: wrap;
+  }
+  .actions :global(.primary),
+  .actions div {
+    flex: auto;
+  }
+  .actions div button {
+    flex: 1;
+  }
+  .wall :global(.print) {
+    border-width: 3px;
+  }
+  .like {
+    top: 5px;
+    right: 5px;
+    width: 34px;
+    height: 34px;
+  }
+}
+@media (max-width: 550px) {
+  .banner div {
+    padding: 22px 18px 108px;
+  }
+  .banner svg {
+    width: 100%;
+    height: 115px;
+  }
+  .banner h1 {
+    font-size: clamp(34px, 10vw, 52px);
+    margin: 6px 0;
+  }
+  .banner p {
+    font-size: 13px;
+    max-width: none;
+  }
+  .card h2 {
+    font-size: 20px;
+  }
+  .actions span {
+    display: inline;
+  }
+  .actions {
+    margin-top: 10px;
+  }
+  .wall {
+    margin-bottom: 10px;
+  }
+  .controls label {
+    padding: 0 9px;
+  }
+  .controls button {
+    padding: 0 12px;
+  }
+}

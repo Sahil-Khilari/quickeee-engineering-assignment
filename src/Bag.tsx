@@ -1,70 +1,290 @@
-import {Link,useNavigate} from 'react-router-dom'
-import {ArrowLeft,ArrowRight,Minus,Plus,Trash2,TicketPercent,Truck,ShoppingBag} from 'lucide-react'
-import {useState} from 'react'
-import {useShop} from './store'
-import {Print} from './Print'
-import {key,offers,product,price,sizes,money,saving,reason,type Size,type Offer} from './shop'
-import './shopping.css'
-export function Heading({back='/',label='All prints',title}:{back?:string,label?:string,title:string}){
- return <div className="heading"><Link to={back}><ArrowLeft size={16}/>{label}</Link><h1>{title}</h1></div>
+import { Link, useNavigate } from "react-router-dom";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Minus,
+  Plus,
+  Trash2,
+  TicketPercent,
+  Truck,
+  ShoppingBag,
+} from "lucide-react";
+import { useState } from "react";
+import { useShop } from "./store";
+import { Print } from "./Print";
+import {
+  key,
+  offers,
+  product,
+  price,
+  sizes,
+  money,
+  saving,
+  reason,
+  type Size,
+  type Offer,
+} from "./shop";
+import "./shopping.css";
+export function Heading({
+  back = "/",
+  label = "All prints",
+  title,
+}: {
+  back?: string;
+  label?: string;
+  title: string;
+}) {
+  return (
+    <div className="heading">
+      <Link to={back}>
+        <ArrowLeft size={16} />
+        {label}
+      </Link>
+      <h1>{title}</h1>
+    </div>
+  );
 }
-export function Summary(){
- const {bill:b}=useShop()
- return <div className="summary">
- <h2>Order summary</h2>
- <p>Total MRP ({b.count} {b.count===1?'print':'prints'})<span>{money(b.mrp)}</span></p>
- <p>Print discount<span>−{money(b.discount)}</span></p>
- <p>Coupon {b.offer?.code}<span>{b.coupon?'−'+money(b.coupon):'₹0'}</span></p>
- <p>Delivery<span>{b.delivery?money(b.delivery):'Free'}</span></p>
- <p className="total">Total payable<span>{money(b.total)}</span></p>
- <small>You save {money(b.discount+b.coupon)} on this order</small></div>
+export function Summary() {
+  const { bill: b } = useShop();
+  return (
+    <div className="summary">
+      <h2>Order summary</h2>
+      <p>
+        Total MRP ({b.count} {b.count === 1 ? "print" : "prints"})
+        <span>{money(b.mrp)}</span>
+      </p>
+      <p>
+        Print discount<span>−{money(b.discount)}</span>
+      </p>
+      <p>
+        Coupon {b.offer?.code}
+        <span>{b.coupon ? "−" + money(b.coupon) : "₹0"}</span>
+      </p>
+      <p>
+        Delivery<span>{b.delivery ? money(b.delivery) : "Free"}</span>
+      </p>
+      <p className="total">
+        Total payable<span>{money(b.total)}</span>
+      </p>
+      <small>You save {money(b.discount + b.coupon)} on this order</small>
+    </div>
+  );
 }
-export function Bag(){
- const {bag,bill,dispatch,notify}=useShop()
- if(!bill.count)return <main className="empty"><ShoppingBag size={60}/><h1>Your bag is empty</h1><p>Find a print that feels like home.</p><Link to="/" className="primary">Browse prints <ArrowRight size={18}/></Link></main>
- return <main className="shopping"><Heading title="Your bag"/>
- <div className="columns">
- <div>
- <div className="delivery"><Truck size={20}/>{bill.delivery?'Add '+money(100000-bill.subtotal)+' more for free delivery':'You’ve unlocked free delivery'}</div>
- {bag.lines.map(l=>{
- const p=product(l.id),{sale,mrp}=price(p,l.size)
- return <article className="line" key={key(l)}>
- <Print id={p.id}/>
- <div><small className="eyebrow">{p.brand}</small><h2>{p.name}</h2>
- <div className="prices"><strong>{money(sale)}</strong><s>{money(mrp)}</s></div>
- <div className="edit"><select aria-label={p.name+' size'} value={l.size} onChange={e=>dispatch({type:'edit',line:l,change:{size:e.target.value as Size}})}>{sizes.map(s=><option key={s}>{s}</option>)}</select>
- <div className="stepper"><button aria-label={'Decrease '+p.name} disabled={l.qty===1} onClick={()=>dispatch({type:'edit',line:l,change:{qty:l.qty-1}})}><Minus size={16}/></button>{l.qty}<button aria-label={'Increase '+p.name} onClick={()=>dispatch({type:'edit',line:l,change:{qty:l.qty+1}})}><Plus size={16}/></button></div></div></div>
- <button aria-label={'Remove '+p.name} onClick={()=>{dispatch({type:'edit',line:l,change:{qty:0}});notify(p.name+' removed',()=>dispatch({type:'add',line:l}))}}><Trash2 size={18}/></button>
- </article>})}</div>
- <aside className="panel"><div className="couponLink"><Link to="/coupons"><TicketPercent size={20}/>{bag.code?bag.code+' applied':'Apply coupon'}<ArrowRight size={16}/></Link>{bag.code&&<button onClick={()=>dispatch({type:'coupon',code:''})}>Remove</button>}</div>
- <Summary/><Link className="primary wide" to="/checkout">Checkout <ArrowRight size={18}/></Link></aside>
- </div></main>
+export function Bag() {
+  const { bag, bill, dispatch, notify } = useShop();
+  if (!bill.count)
+    return (
+      <main className="empty">
+        <ShoppingBag size={60} />
+        <h1>Your bag is empty</h1>
+        <p>Find a print that feels like home.</p>
+        <Link to="/" className="primary">
+          Browse prints <ArrowRight size={18} />
+        </Link>
+      </main>
+    );
+  return (
+    <main className="shopping">
+      <Heading title="Your bag" />
+      <div className="columns">
+        <div>
+          <div className="delivery">
+            <Truck size={20} />
+            {bill.delivery
+              ? "Add " +
+                money(100000 - bill.subtotal) +
+                " more for free delivery"
+              : "You’ve unlocked free delivery"}
+          </div>
+          {bag.lines.map((l) => {
+            const p = product(l.id),
+              { sale, mrp } = price(p, l.size);
+            return (
+              <article className="line" key={key(l)}>
+                <Print id={p.id} />
+                <div>
+                  <small className="eyebrow">{p.brand}</small>
+                  <h2>{p.name}</h2>
+                  <div className="prices">
+                    <strong>{money(sale)}</strong>
+                    <s>{money(mrp)}</s>
+                  </div>
+                  <div className="edit">
+                    <select
+                      aria-label={p.name + " size"}
+                      value={l.size}
+                      onChange={(e) =>
+                        dispatch({
+                          type: "edit",
+                          line: l,
+                          change: { size: e.target.value as Size },
+                        })
+                      }
+                    >
+                      {sizes.map((s) => (
+                        <option key={s}>{s}</option>
+                      ))}
+                    </select>
+                    <div className="stepper">
+                      <button
+                        aria-label={"Decrease " + p.name}
+                        disabled={l.qty === 1}
+                        onClick={() =>
+                          dispatch({
+                            type: "edit",
+                            line: l,
+                            change: { qty: l.qty - 1 },
+                          })
+                        }
+                      >
+                        <Minus size={16} />
+                      </button>
+                      {l.qty}
+                      <button
+                        aria-label={"Increase " + p.name}
+                        onClick={() =>
+                          dispatch({
+                            type: "edit",
+                            line: l,
+                            change: { qty: l.qty + 1 },
+                          })
+                        }
+                      >
+                        <Plus size={16} />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <button
+                  aria-label={"Remove " + p.name}
+                  onClick={() => {
+                    dispatch({ type: "edit", line: l, change: { qty: 0 } });
+                    notify(p.name + " removed", () =>
+                      dispatch({ type: "add", line: l }),
+                    );
+                  }}
+                >
+                  <Trash2 size={18} />
+                </button>
+              </article>
+            );
+          })}
+        </div>
+        <aside className="panel">
+          <div className="couponLink">
+            <Link to="/coupons">
+              <TicketPercent size={20} />
+              {bag.code ? bag.code + " applied" : "Apply coupon"}
+              <ArrowRight size={16} />
+            </Link>
+            {bag.code && (
+              <button onClick={() => dispatch({ type: "coupon", code: "" })}>
+                Remove
+              </button>
+            )}
+          </div>
+          <Summary />
+          <Link className="primary wide" to="/checkout">
+            Checkout <ArrowRight size={18} />
+          </Link>
+        </aside>
+      </div>
+    </main>
+  );
 }
-export function Coupons(){
- const {bill,dispatch,notify}=useShop()
- const [code,setCode]=useState(''),[error,setError]=useState('')
- const navigate=useNavigate()
- const available=offers.filter(o=>!reason(o,bill.subtotal)).sort((a,b)=>saving(b,bill.subtotal)-saving(a,bill.subtotal))
- const unavailable=offers.filter(o=>reason(o,bill.subtotal))
- function apply(o?:Offer){
- if(!o)return setError(code.trim()?'We don’t recognise this code. Check the spelling.':'Enter a coupon code.')
- const issue=reason(o,bill.subtotal)
- if(issue)return setError(issue)
- dispatch({type:'coupon',code:o.code})
- notify(o.code+' applied · You save '+money(saving(o,bill.subtotal)))
- navigate('/bag',{replace:true})
- }
- return <main className="shopping narrow"><Heading back="/bag" label="Your bag" title="Coupons"/>
- <p>Bag subtotal <strong>{money(bill.subtotal)}</strong> · One offer per order</p>
- <form className="manual" onSubmit={e=>{e.preventDefault();apply(offers.find(o=>o.code===code.trim().toUpperCase()))}}>
- <input aria-label="Coupon code" placeholder="Enter coupon code" value={code} onChange={e=>{setCode(e.target.value);setError('')}}/><button className="primary">Apply</button></form>
- {error&&<p role="alert">{error}</p>}
- {[available,unavailable].map((list,i)=><section className="offers" key={i}><h2>{i?'Unavailable':'Available'} ({list.length})</h2>
- {!list.length&&<p>{i?'Every offer is unlocked.':'No offers unlocked yet. See the minimums below.'}</p>}
- {list.map(o=><article className="panel offer" key={o.code}>
- <div><strong>{o.code}</strong> {available[0]===o&&<small>Best offer</small>}
- <h3>{o.title}</h3><p>{o.cap?o.value+'% off up to '+money(o.cap*100):money(o.value*100)+' off'} on orders of {money(o.min*100)} or more.</p>
- <p>Expires {new Date(o.expiry).toLocaleDateString('en-IN',{dateStyle:'medium',timeZone:'Asia/Kolkata'})}</p></div>
- {i?<b>{reason(o,bill.subtotal)}</b>:<button className="primary" onClick={()=>apply(o)}>{bill.offer===o?'Applied':"Save "+money(saving(o,bill.subtotal))}</button>}
- </article>)}</section>)}</main>
+export function Coupons() {
+  const { bill, dispatch, notify } = useShop();
+  const [code, setCode] = useState(""),
+    [error, setError] = useState("");
+  const navigate = useNavigate();
+  const available = offers
+    .filter((o) => !reason(o, bill.subtotal))
+    .sort((a, b) => saving(b, bill.subtotal) - saving(a, bill.subtotal));
+  const unavailable = offers.filter((o) => reason(o, bill.subtotal));
+  function apply(o?: Offer) {
+    if (!o)
+      return setError(
+        code.trim()
+          ? "We don’t recognise this code. Check the spelling."
+          : "Enter a coupon code.",
+      );
+    const issue = reason(o, bill.subtotal);
+    if (issue) return setError(issue);
+    dispatch({ type: "coupon", code: o.code });
+    notify(o.code + " applied · You save " + money(saving(o, bill.subtotal)));
+    navigate("/bag", { replace: true });
+  }
+  return (
+    <main className="shopping narrow">
+      <Heading back="/bag" label="Your bag" title="Coupons" />
+      <p>
+        Bag subtotal <strong>{money(bill.subtotal)}</strong> · One offer per
+        order
+      </p>
+      <form
+        className="manual"
+        onSubmit={(e) => {
+          e.preventDefault();
+          apply(offers.find((o) => o.code === code.trim().toUpperCase()));
+        }}
+      >
+        <input
+          aria-label="Coupon code"
+          placeholder="Enter coupon code"
+          value={code}
+          onChange={(e) => {
+            setCode(e.target.value);
+            setError("");
+          }}
+        />
+        <button className="primary">Apply</button>
+      </form>
+      {error && <p role="alert">{error}</p>}
+      {[available, unavailable].map((list, i) => (
+        <section className="offers" key={i}>
+          <h2>
+            {i ? "Unavailable" : "Available"} ({list.length})
+          </h2>
+          {!list.length && (
+            <p>
+              {i
+                ? "Every offer is unlocked."
+                : "No offers unlocked yet. See the minimums below."}
+            </p>
+          )}
+          {list.map((o) => (
+            <article className="panel offer" key={o.code}>
+              <div>
+                <strong>{o.code}</strong>{" "}
+                {available[0] === o && <small>Best offer</small>}
+                <h3>{o.title}</h3>
+                <p>
+                  {o.cap
+                    ? o.value + "% off up to " + money(o.cap * 100)
+                    : money(o.value * 100) + " off"}{" "}
+                  on orders of {money(o.min * 100)} or more.
+                </p>
+                <p>
+                  Expires{" "}
+                  {new Date(o.expiry).toLocaleDateString("en-IN", {
+                    dateStyle: "medium",
+                    timeZone: "Asia/Kolkata",
+                  })}
+                </p>
+              </div>
+              {i ? (
+                <b>{reason(o, bill.subtotal)}</b>
+              ) : (
+                <button className="primary" onClick={() => apply(o)}>
+                  {bill.offer === o
+                    ? "Applied"
+                    : "Save " + money(saving(o, bill.subtotal))}
+                </button>
+              )}
+            </article>
+          ))}
+        </section>
+      ))}
+    </main>
+  );
 }

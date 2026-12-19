@@ -1,42 +1,252 @@
-:root{--paper:#faf9f5;--ink:#1c1e1b;--red:#ee471e;--line:#d7d6ce;--muted:#66665f;--green:#216247;color:var(--ink);background:var(--paper);font:16px 'DM Sans Variable',sans-serif}
-*{box-sizing:border-box}
-body{padding-bottom:40px}
-h1,h2,h3,p{margin:0}
-h1,h2,h3,.logo{font-family:'Space Grotesk Variable',sans-serif;line-height:1.07;letter-spacing:-.05em}
-h1{font-size:clamp(38px,4vw,64px);letter-spacing:-.065em}
-h2{font-size:24px}
-a,button{color:inherit;text-decoration:none;cursor:pointer}
-button,input,select{font:inherit;color:inherit}
-button{background:none;border:0;padding:0;font-weight:600}
-select{cursor:pointer}
-button,.primary,.bagLink,.logo,.shipping,.prices{display:inline-flex;align-items:center;justify-content:center;gap:8px}
-button,a{transition:background-color .18s,color .18s}
-button:hover:not(:disabled),a:hover{color:#b63212}
-button:disabled{opacity:.5;cursor:not-allowed}
-.primary,.bagLink{background:var(--ink);color:white;border-radius:8px;min-height:48px;padding:0 20px;font-weight:650}
-.primary:hover:not(:disabled),.bagLink:hover{color:white;background:#b53515}
-:focus-visible{outline:3px solid #1268d4;outline-offset:2px}
-#content:focus{outline:none}
-.skip{position:fixed;top:-100px;background:white;padding:10px;z-index:10}
-.skip:focus{top:8px}
-html{scroll-padding:96px 0 55px}
-header{position:sticky;top:0;background:var(--paper);z-index:3}
-nav,main{width:min(91%,1450px);margin:auto}
-nav{display:flex;align-items:center;justify-content:space-between;height:88px}
-.logo{font-size:36px;font-weight:750;letter-spacing:-.075em;gap:2px}
-.logo svg{color:var(--red)}
-.shipping{font-size:14px;margin-left:auto;margin-right:32px}
-.bagLink{border-radius:30px;min-height:44px;padding:0 16px}
-.bagLink b{background:var(--paper);color:var(--ink);font-size:12px;padding:3px 7px;border-radius:20px}
-.eyebrow{font-size:11px;font-weight:750;letter-spacing:.14em;text-transform:uppercase}
-.prices{flex-wrap:wrap;justify-content:start;gap:6px}
-.prices s{font-size:14px;color:var(--muted)}
-.prices b{color:var(--green);font-size:13px}
-footer{position:fixed;bottom:0;width:100%;text-align:center;padding:6px;background:var(--paper);border-top:1px solid var(--line);font-size:12px;z-index:5}
-main{padding-bottom:60px}
-.empty{text-align:center;padding:80px 0}
-.empty p{margin:16px 0 24px}
-.toast{position:fixed;bottom:48px;left:50%;transform:translateX(-50%);width:max-content;max-width:94vw;border-radius:10px;background:var(--ink);color:white;padding:14px 20px;z-index:8;box-shadow:0 6px 28px #0002}
-.toast button{color:#ffb48a;margin-left:12px}
-@media(max-width:760px){nav{height:72px}.shipping{display:none}.logo{font-size:30px}.prices{font-size:14px;gap:4px}.prices s,.prices b{font-size:12px}.bagLink{min-height:40px}.toast{bottom:100px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root {
+  --paper: #faf9f5;
+  --ink: #1c1e1b;
+  --red: #ee471e;
+  --line: #d7d6ce;
+  --muted: #66665f;
+  --green: #216247;
+  color: var(--ink);
+  background: var(--paper);
+  font:
+    16px "DM Sans Variable",
+    sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  padding-bottom: 40px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3,
+.logo {
+  font-family: "Space Grotesk Variable", sans-serif;
+  line-height: 1.07;
+  letter-spacing: -0.05em;
+}
+h1 {
+  font-size: clamp(38px, 4vw, 64px);
+  letter-spacing: -0.065em;
+}
+h2 {
+  font-size: 24px;
+}
+a,
+button {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-weight: 600;
+}
+select {
+  cursor: pointer;
+}
+button,
+.primary,
+.bagLink,
+.logo,
+.shipping,
+.prices {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+button,
+a {
+  transition:
+    background-color 0.18s,
+    color 0.18s;
+}
+button:hover:not(:disabled),
+a:hover {
+  color: #b63212;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.primary,
+.bagLink {
+  background: var(--ink);
+  color: white;
+  border-radius: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  font-weight: 650;
+}
+.primary:hover:not(:disabled),
+.bagLink:hover {
+  color: white;
+  background: #b53515;
+}
+:focus-visible {
+  outline: 3px solid #1268d4;
+  outline-offset: 2px;
+}
+#content:focus {
+  outline: none;
+}
+.skip {
+  position: fixed;
+  top: -100px;
+  background: white;
+  padding: 10px;
+  z-index: 10;
+}
+.skip:focus {
+  top: 8px;
+}
+html {
+  scroll-padding: 96px 0 55px;
+}
+header {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  z-index: 3;
+}
+nav,
+main {
+  width: min(91%, 1450px);
+  margin: auto;
+}
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 88px;
+}
+.logo {
+  font-size: 36px;
+  font-weight: 750;
+  letter-spacing: -0.075em;
+  gap: 2px;
+}
+.logo svg {
+  color: var(--red);
+}
+.shipping {
+  font-size: 14px;
+  margin-left: auto;
+  margin-right: 32px;
+}
+.bagLink {
+  border-radius: 30px;
+  min-height: 44px;
+  padding: 0 16px;
+}
+.bagLink b {
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 12px;
+  padding: 3px 7px;
+  border-radius: 20px;
+}
+.eyebrow {
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.prices {
+  flex-wrap: wrap;
+  justify-content: start;
+  gap: 6px;
+}
+.prices s {
+  font-size: 14px;
+  color: var(--muted);
+}
+.prices b {
+  color: var(--green);
+  font-size: 13px;
+}
+footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  text-align: center;
+  padding: 6px;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  z-index: 5;
+}
+main {
+  padding-bottom: 60px;
+}
+.empty {
+  text-align: center;
+  padding: 80px 0;
+}
+.empty p {
+  margin: 16px 0 24px;
+}
+.toast {
+  position: fixed;
+  bottom: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 94vw;
+  border-radius: 10px;
+  background: var(--ink);
+  color: white;
+  padding: 14px 20px;
+  z-index: 8;
+  box-shadow: 0 6px 28px #0002;
+}
+.toast button {
+  color: #ffb48a;
+  margin-left: 12px;
+}
+@media (max-width: 760px) {
+  nav {
+    height: 72px;
+  }
+  .shipping {
+    display: none;
+  }
+  .logo {
+    font-size: 30px;
+  }
+  .prices {
+    font-size: 14px;
+    gap: 4px;
+  }
+  .prices s,
+  .prices b {
+    font-size: 12px;
+  }
+  .bagLink {
+    min-height: 40px;
+  }
+  .toast {
+    bottom: 100px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
