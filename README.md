@@ -2,7 +2,7 @@
 
 An independent art print shop built for the Quickeee engineering assignment by Sahil Khilari. Pick a print and size, compare coupons, and place a simulated order. All sixteen posters are drawn locally with SVG.
 
-[Watch or download the demo](docs/walkthrough.mp4) · [Design decisions](docs/decisions.md) · [All screenshots](docs/screenshots)
+[Open the live shop](https://offprint-sahil-khilari.vercel.app/) · [Download the 63-second demo](https://raw.githubusercontent.com/Sahil-Khilari/quickeee-engineering-assignment/main/docs/walkthrough.mp4) · [Design decisions](docs/decisions.md) · [All screenshots](docs/screenshots)
 
 ![Offprint catalogue](docs/screenshots/desktop-01-catalogue.png)
 
@@ -24,7 +24,11 @@ Open the local URL Vite prints. No API keys, environment variables or database a
 | `npm run build` | Type-check and create the static site in `dist/` |
 | `npm run preview` | Serve the production build locally |
 
-For a static host, publish the contents of `dist/`. Relative asset paths and hash routes support hosting under a repository subdirectory.
+The live demo uses a manual Vercel deployment of `dist/`. To publish changes, rebuild and redeploy that folder. Relative asset paths and hash routes also support hosting under a repository subdirectory.
+
+## Verification
+
+The submitted build passed 7 unit tests and 13 Playwright tests. The browser suite covers the five screens at 360, 390, 430, 768, 1024 and 1440 CSS pixels. Separate checks on the public deployment exercised keyboard activation, a coupon, payment, receipt refresh and return to the catalogue at 390 and 1440 pixels.
 
 ## Try the flow
 
