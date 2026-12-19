@@ -17,6 +17,7 @@ import {
   type Line,
 } from "./shop";
 export type Order = {
+  delivery?: string;
   id: string;
   lines: Line[];
   amount: number;
@@ -31,7 +32,7 @@ type Store = {
   dispatch: Dispatch<Action>;
   notify: (text: string, undo?: () => void) => void;
   order: Order | null;
-  complete: (method: string) => void;
+  complete: (method: string, delivery: string) => void;
 };
 const Context = createContext<Store>(null!);
 export const useShop = () => useContext(Context);
@@ -105,13 +106,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       notify("Storage unavailable. Bag saved for this visit only.");
     }
   }, [bag]);
-  function complete(method: string) {
+  function complete(method: string, delivery: string) {
     const time = Date.now();
     const snapshot = {
       id: "OP-" + time.toString(36).toUpperCase(),
       time,
       method,
       amount: bill.total,
+      delivery,
       lines: bag.lines,
     };
     setOrder(snapshot);

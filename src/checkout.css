@@ -186,3 +186,27 @@ summary {
     scroll-margin-bottom: 155px;
   }
 }
+.slots,
+.slots label {
+  display: grid;
+  gap: 14px;
+}
+.slots h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.slots label {
+  font-size: 14px;
+  font-weight: 600;
+  gap: 6px;
+}
+.slots small {
+  color: var(--muted);
+}
+.slots .picks button {
+  flex: auto;
+}
+.slots select {
+  width: 100%;
+}

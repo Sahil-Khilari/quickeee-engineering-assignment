@@ -22,7 +22,7 @@ export function Success() {
       <h1>{cod ? "Order confirmed" : "Payment successful"}</h1>
       <p>
         Your prints are on the list. Estimated delivery{" "}
-        <strong>{date(order.time + 5 * 86400000)}</strong>.
+        <strong>{order.delivery ?? date(order.time + 5 * 86400000)}</strong>.
       </p>
       <section className="panel">
         <div className="receipt">

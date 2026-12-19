@@ -8,6 +8,7 @@ import {
   MapPin,
   LockKeyhole,
   LoaderCircle,
+  CalendarDays,
 } from "lucide-react";
 import { useShop } from "./store";
 import { money, product, key } from "./shop";
@@ -136,6 +137,31 @@ function AddressPanel({
 }
 const methods = ["UPI", "Card", "Net banking", "Cash on delivery"] as const;
 type Method = (typeof methods)[number];
+function preferredMethod(cod: boolean): Method {
+  try {
+    const last = localStorage.getItem("lastMethod");
+    return (
+      methods.find((m) => m === last && (cod || m !== "Cash on delivery")) ??
+      "UPI"
+    );
+  } catch {
+    return "UPI";
+  }
+}
+const savedCards = ["Visa •••• 4261", "Mastercard •••• 8032"];
+const windows = ["9 am – 12 pm", "12 pm – 4 pm", "4 pm – 8 pm"];
+function deliveryDates() {
+  const today = Date.now();
+  return [5, 6, 7].map((days) =>
+    new Date(today + days * 86400000).toLocaleDateString("en-IN", {
+      timeZone: "Asia/Kolkata",
+      weekday: "short",
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    }),
+  );
+}
 const icons = [Smartphone, CreditCard, Landmark, Banknote];
 const apps = ["Google Pay", "PhonePe", "Paytm"];
 function Picks({
@@ -200,7 +226,11 @@ function Field({
 export function Checkout() {
   const { bag, bill, complete } = useShop();
   const navigate = useNavigate();
-  const [method, choose] = useState<Method>("UPI");
+  const [method, choose] = useState<Method>(() => preferredMethod(bill.cod));
+  const [savedCard, setSavedCard] = useState("");
+  const [dates] = useState(deliveryDates);
+  const [day, setDay] = useState(dates[0]);
+  const [slot, setSlot] = useState(windows[0]);
   const [editing, setEditing] = useState(false);
   const [app, setApp] = useState("");
   const [upi, setUpi] = useState("");
@@ -229,7 +259,9 @@ export function Checkout() {
   };
   const valid = {
     UPI: !issues.upi,
-    Card: !issues.number && !issues.expiry && !issues.cvv && !issues.name,
+    Card:
+      !issues.cvv &&
+      (!!savedCard || (!issues.number && !issues.expiry && !issues.name)),
     "Net banking": !!bank,
     "Cash on delivery": bill.cod,
   };
@@ -247,13 +279,18 @@ export function Checkout() {
       }
       const label =
         method === "Card"
-          ? brand + " card"
+          ? savedCard || brand + " card"
           : method === "UPI" && app
             ? "UPI · " + app
             : method === "Net banking"
               ? method + " · " + bank
               : method;
-      complete(label);
+      try {
+        localStorage.setItem("lastMethod", method);
+      } catch {
+        /* Preferences are optional. */
+      }
+      complete(label, day + " · " + slot + " IST");
       navigate("/success", { replace: true });
     }, 1200);
   }
@@ -284,31 +321,18 @@ export function Checkout() {
     ),
     Card: (
       <>
-        <p>Demo only. Pick a test card and use fictional details.</p>
+        <p>Saved demo cards</p>
         <Picks
-          items={Object.keys(cards)}
-          choice={Object.values(cards).includes(number) ? brand : ""}
-          pick={(v) => setNumber(cards[v as keyof typeof cards])}
+          items={[...savedCards, "New card"]}
+          choice={savedCard || "New card"}
+          pick={(value) => {
+            setSavedCard(value === "New card" ? "" : value);
+            setCvv("");
+          }}
         />
-        <Field
-          label={"Card number" + (brand ? " · " + brand : "")}
-          value={number}
-          update={(v) => setNumber(group(digits(v, 16), 4))}
-          issue={issues.number}
-          numeric
-          placeholder={cards.Visa}
-        />
-        <div className="fields">
+        {savedCard ? (
           <Field
-            label="Expiry"
-            value={expiry}
-            update={(v) => setExpiry(group(digits(v, 4), 2))}
-            issue={issues.expiry}
-            numeric
-            placeholder="MM/YY"
-          />
-          <Field
-            label="CVV"
+            label="Demo CVV"
             value={cvv}
             update={(v) => setCvv(digits(v, 3))}
             issue={issues.cvv}
@@ -316,14 +340,50 @@ export function Checkout() {
             secret
             placeholder="123"
           />
-        </div>
-        <Field
-          label="Name on card"
-          value={name}
-          update={setName}
-          issue={issues.name}
-          placeholder="Demo Shopper"
-        />
+        ) : (
+          <>
+            <p>Pick a test card and use fictional details.</p>
+            <Picks
+              items={Object.keys(cards)}
+              choice={Object.values(cards).includes(number) ? brand : ""}
+              pick={(v) => setNumber(cards[v as keyof typeof cards])}
+            />
+            <Field
+              label={"Card number" + (brand ? " · " + brand : "")}
+              value={number}
+              update={(v) => setNumber(group(digits(v, 16), 4))}
+              issue={issues.number}
+              numeric
+              placeholder={cards.Visa}
+            />
+            <div className="fields">
+              <Field
+                label="Expiry"
+                value={expiry}
+                update={(v) => setExpiry(group(digits(v, 4), 2))}
+                issue={issues.expiry}
+                numeric
+                placeholder="MM/YY"
+              />
+              <Field
+                label="CVV"
+                value={cvv}
+                update={(v) => setCvv(digits(v, 3))}
+                issue={issues.cvv}
+                numeric
+                secret
+                placeholder="123"
+              />
+            </div>
+            <Field
+              label="Name on card"
+              value={name}
+              update={setName}
+              issue={issues.name}
+              placeholder="Demo Shopper"
+            />
+          </>
+        )}
       </>
     ),
     "Net banking": (
@@ -348,6 +408,23 @@ export function Checkout() {
       <div className="columns">
         <div className="stack">
           <AddressPanel editing={editing} onEdit={setEditing} />
+          <section className="panel slots">
+            <h2>
+              <CalendarDays size={22} /> Delivery slot
+            </h2>
+            <label>
+              Delivery date
+              <select value={day} onChange={(e) => setDay(e.target.value)}>
+                {dates.map((date) => (
+                  <option key={date}>{date}</option>
+                ))}
+              </select>
+            </label>
+            <div role="group" aria-label="Delivery time in IST">
+              <Picks items={windows} choice={slot} pick={setSlot} />
+            </div>
+            <small>All times in IST · No extra charge</small>
+          </section>
           <section className="panel payments">
             <h2>Payment method</h2>
             <p>Simulated checkout. Use demo details only.</p>
