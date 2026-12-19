@@ -19,7 +19,11 @@ The JSON catalogue lists A4 prices in whole rupees. A3 costs 1.5 times as much a
 
 ## State, privacy and testing
 
-Local storage keeps product selections, the coupon code and saved print IDs. Prices are recomputed on reload. Address and payment fields live only in the checkout component. Session storage preserves one receipt with an order ID, timestamp, amount, payment label and line items. Card numbers, CVVs, UPI IDs and addresses are excluded.
+Local storage keeps product selections, the coupon code, saved print IDs and the last successful payment method. If a remembered cash-on-delivery choice becomes unavailable, checkout starts on UPI. Prices are recomputed on reload. The two masked card labels are fictional fixtures. The shopper must enter a fresh demo CVV each time.
+
+Address and payment fields live only in the checkout component. Session storage preserves one receipt with an order ID, timestamp, delivery slot, amount, payment label and line items. Full card numbers, CVVs, UPI IDs and addresses are excluded. Delivery dates and times use India Standard Time.
+
+The wishlist stores each artwork once. Moving a bag line saves the print and removes that size and quantity. Undo restores the line and respects prints already saved. Coupon terms are native disclosure controls. If the browser blocks clipboard access, the app selects the code in the entry field for manual copying.
 
 A processing guard rejects repeated submissions. Browser tests exposed a race where clearing the bag triggered an empty-bag redirect before the receipt appeared. The checkout guard now distinguishes an in-progress payment from an empty direct visit. Tests double-click Pay and reload the confirmation.
 

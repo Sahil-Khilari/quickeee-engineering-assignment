@@ -2,7 +2,7 @@
 
 An independent art print shop built for the Quickeee engineering assignment by Sahil Khilari. Pick a print and size, compare coupons, and place a simulated order. All sixteen posters are drawn locally with SVG.
 
-[Open the live shop](https://offprint-sahil-khilari.vercel.app/) · [Download the 63-second demo](https://raw.githubusercontent.com/Sahil-Khilari/quickeee-engineering-assignment/main/docs/walkthrough.mp4) · [Design decisions](docs/decisions.md) · [All screenshots](docs/screenshots)
+[Open the live shop](https://offprint-sahil-khilari.vercel.app/) · [Download the 80-second demo](https://raw.githubusercontent.com/Sahil-Khilari/quickeee-engineering-assignment/main/docs/walkthrough.mp4) · [Design decisions](docs/decisions.md) · [All screenshots](docs/screenshots)
 
 ![Offprint catalogue](docs/screenshots/desktop-01-catalogue.png)
 
@@ -28,21 +28,21 @@ The live demo uses a manual Vercel deployment of `dist/`. To publish changes, re
 
 ## Verification
 
-The submitted build passed 7 unit tests and 13 Playwright tests. The browser suite covers the five screens at 360, 390, 430, 768, 1024 and 1440 CSS pixels. Separate checks on the public deployment exercised keyboard activation, a coupon, payment, receipt refresh and return to the catalogue at 390 and 1440 pixels.
+The submitted build passed 7 unit tests and 18 Playwright tests. All 18 browser tests also passed against the live site. Set `TEST_LIVE=1` before running `npm run e2e` to repeat the production checks. The browser suite covers the five screens at 360, 390, 430, 768, 1024 and 1440 CSS pixels. Separate checks on the public deployment exercised keyboard activation, a coupon, payment, receipt refresh and return to the catalogue at 390 and 1440 pixels.
 
 ## Try the flow
 
 1. Select A3 on Solar Drift, add it and add Kyoto at A4. Refresh to check persistence.
 2. Open the bag. ₹898.50 + ₹799 gives ₹1,697.50 with free delivery.
 3. Apply **ART15**. The discount rounds to ₹254.63 and checkout shows **₹1,442.87**.
-4. Select a payment method, place the demo order and refresh the receipt. Continue shopping with an empty bag.
+4. Choose a delivery date and time, select a payment method, place the demo order and refresh the receipt. Continue shopping with an empty bag.
 
 Use fictional values only. No actual transaction, shipment or account is created.
 
 | Method | Try it |
 | --- | --- |
 | UPI | Choose an app or enter `demo@upi`. Use `fail@upi` to test a decline, then change the ID and retry. |
-| Card | Pick Visa, Mastercard or RuPay to fill a test number. Use a future expiry, a dummy CVV such as 123 and a fictional name. Only the provided numbers are accepted. |
+| Card | Select a masked demo card and enter a fictional three-digit CVV, or pick Visa, Mastercard or RuPay to fill a test number. Use a future expiry, a dummy CVV such as 123 and a fictional name. Only the provided numbers are accepted. |
 | Net banking | Select a quick pick or another bank in the list. |
 | Cash on delivery | Available below ₹5,000 payable. Nine A4 copies of Solar Drift disable it. |
 
