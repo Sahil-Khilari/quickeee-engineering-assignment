@@ -2,7 +2,7 @@
 
 An independent art print shop built for the Quickeee engineering assignment by Sahil Khilari. Pick a print and size, compare coupons, and place a simulated order. All sixteen posters are drawn locally with SVG.
 
-[Open the live shop](https://offprint-sahil-khilari.vercel.app/) · [Download the 80-second demo](https://raw.githubusercontent.com/Sahil-Khilari/quickeee-engineering-assignment/main/docs/walkthrough.mp4) · [Design decisions](docs/decisions.md) · [All screenshots](docs/screenshots)
+[Open the live shop](https://offprint-sahil-khilari.vercel.app/) · [Download the 86-second demo](https://raw.githubusercontent.com/Sahil-Khilari/quickeee-engineering-assignment/main/docs/walkthrough.mp4) · [Design decisions](docs/decisions.md) · [All screenshots](docs/screenshots)
 
 ![Offprint catalogue](docs/screenshots/desktop-01-catalogue.png)
 
@@ -28,9 +28,11 @@ The live demo uses a manual Vercel deployment of `dist/`. To publish changes, re
 
 ## Verification
 
-The submitted build passed 7 unit tests and 18 Playwright tests. All 18 browser tests also passed against the live site. Set `TEST_LIVE=1` before running `npm run e2e` to repeat the production checks. The browser suite covers the five screens at 360, 390, 430, 768, 1024 and 1440 CSS pixels. Separate checks on the public deployment exercised keyboard activation, a coupon, payment, receipt refresh and return to the catalogue at 390 and 1440 pixels.
+The submitted build passed 7 unit tests and 22 Playwright tests. All 22 browser tests also passed against the live site. Set `TEST_LIVE=1` before running `npm run e2e` to repeat the production checks. The browser suite covers the five screens at 360, 390, 430, 768, 1024 and 1440 CSS pixels. Separate checks on the public deployment exercised keyboard activation, a coupon, payment, receipt refresh and return to the catalogue at 390 and 1440 pixels.
 
 ## Try the flow
+
+Hover over a print for 2.5 seconds to cycle through its front, room and angled desk views. Tap, swipe or use the left and right arrow keys to choose a view. Reduced motion disables automatic cycling. The two styled settings are generated mockups with the original SVG placed on top.
 
 1. Select A3 on Solar Drift, add it and add Kyoto at A4. Refresh to check persistence.
 2. Open the bag. ₹898.50 + ₹799 gives ₹1,697.50 with free delivery.
