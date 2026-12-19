@@ -95,15 +95,81 @@ aside {
   justify-content: space-between;
 }
 .couponLink {
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 24px;
-  font-weight: 650;
-  flex-wrap: wrap;
+  margin-bottom: 16px;
+  color: #922b0b;
+  background: #ffead7;
+  border: 1.5px dashed #cf531d;
+  border-radius: 12px;
+  gap: 0;
+}
+.couponLink a {
+  flex: 1;
+  padding: 16px;
+  gap: 13px;
+  border-radius: 12px;
+}
+.couponLink strong,
+.couponLink small {
+  display: block;
+}
+.couponLink strong {
+  font-size: 18px;
+  letter-spacing: -0.025em;
+}
+.couponLink small {
+  margin-top: 3px;
+  font-size: 13px;
+  font-weight: 550;
+}
+.couponLink a > svg {
+  margin-left: auto;
+  transition: transform 0.2s;
+}
+.couponLink:not(.redeemed):hover {
+  background: #ffdfc0;
+  border-style: solid;
+}
+.couponLink a:hover > svg {
+  transform: translateX(3px);
+}
+.ticketIcon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #be390e;
+  color: white;
+}
+.couponLink.redeemed {
+  background: #eaf5e9;
+  color: var(--green);
+  border-color: var(--green);
+}
+.redeemed .ticketIcon {
+  background: var(--green);
+}
+.redeemed a {
+  padding-right: 4px;
+}
+.redeemed strong {
+  font-size: 16px;
 }
 .couponLink button {
-  color: #ae3516;
+  padding: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   font-size: 14px;
+}
+@media (max-width: 820px) {
+  .bagAside {
+    display: contents;
+  }
+  .bagAside .couponLink {
+    order: -1;
+    margin-bottom: -10px;
+  }
 }
 .summary h2 {
   margin-bottom: 22px;

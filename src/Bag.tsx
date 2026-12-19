@@ -10,6 +10,7 @@ import {
   ShoppingBag,
   Heart,
   Copy,
+  BadgeCheck,
 } from "lucide-react";
 import { useState } from "react";
 import { useShop } from "./store";
@@ -70,6 +71,45 @@ export function Summary() {
         Total payable<span>{money(b.total)}</span>
       </p>
       <small>You save {money(b.discount + b.coupon)} on this order</small>
+    </div>
+  );
+}
+function eligibleOffers(subtotal: number) {
+  return offers
+    .filter((o) => !reason(o, subtotal))
+    .sort((a, b) => saving(b, subtotal) - saving(a, subtotal));
+}
+function CouponTicket() {
+  const { bill, dispatch } = useShop();
+  const best = eligibleOffers(bill.subtotal)[0];
+  const Icon = bill.offer ? BadgeCheck : TicketPercent;
+  return (
+    <div className={"couponLink" + (bill.offer ? " redeemed" : "")}>
+      <Link to="/coupons">
+        <span className="ticketIcon">
+          <Icon size={23} />
+        </span>
+        <span>
+          <strong>
+            {bill.offer ? bill.offer.code + " applied" : "Apply coupon"}
+          </strong>
+          <small>
+            {bill.offer
+              ? "You saved " + money(bill.coupon)
+              : best
+                ? "Save up to " +
+                  money(saving(best, bill.subtotal)) +
+                  " on this bag"
+                : "Explore offers and codes"}
+          </small>
+        </span>
+        {!bill.offer && <ArrowRight size={21} />}
+      </Link>
+      {bill.offer && (
+        <button onClick={() => dispatch({ type: "coupon", code: "" })}>
+          Remove
+        </button>
+      )}
     </div>
   );
 }
@@ -189,23 +229,14 @@ export function Bag() {
             );
           })}
         </div>
-        <aside className="panel">
-          <div className="couponLink">
-            <Link to="/coupons">
-              <TicketPercent size={20} />
-              {bag.code ? bag.code + " applied" : "Apply coupon"}
-              <ArrowRight size={16} />
+        <aside className="bagAside">
+          <CouponTicket />
+          <div className="panel">
+            <Summary />
+            <Link className="primary wide" to="/checkout">
+              Checkout <ArrowRight size={18} />
             </Link>
-            {bag.code && (
-              <button onClick={() => dispatch({ type: "coupon", code: "" })}>
-                Remove
-              </button>
-            )}
           </div>
-          <Summary />
-          <Link className="primary wide" to="/checkout">
-            Checkout <ArrowRight size={18} />
-          </Link>
         </aside>
       </div>
     </main>
@@ -231,9 +262,7 @@ export function Coupons() {
       notify("Clipboard unavailable. Code selected for manual copying.");
     }
   }
-  const available = offers
-    .filter((o) => !reason(o, bill.subtotal))
-    .sort((a, b) => saving(b, bill.subtotal) - saving(a, bill.subtotal));
+  const available = eligibleOffers(bill.subtotal);
   const unavailable = offers.filter((o) => reason(o, bill.subtotal));
   function apply(o?: Offer) {
     if (!o)
