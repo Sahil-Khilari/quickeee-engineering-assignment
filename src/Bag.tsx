@@ -25,6 +25,7 @@ import {
   reason,
   type Size,
   type Offer,
+  type Line,
 } from "./shop";
 import "./shopping.css";
 export function Heading({
@@ -74,6 +75,11 @@ export function Summary() {
 }
 export function Bag() {
   const { bag, bill, dispatch, notify, saved, savePrint } = useShop();
+  function restoreLine(line: Line) {
+    dispatch({ type: "add", line });
+    // The reducer checks eligibility again against the restored bag.
+    if (bag.code) dispatch({ type: "coupon", code: bag.code });
+  }
   if (!bill.count)
     return (
       <main className="empty">
@@ -163,7 +169,7 @@ export function Bag() {
                       dispatch({ type: "edit", line: l, change: { qty: 0 } });
                       notify(p.name + " moved to wishlist", () => {
                         if (!saved.includes(p.id)) savePrint(p.id, false);
-                        dispatch({ type: "add", line: l });
+                        restoreLine(l);
                       });
                     }}
                   >
@@ -174,9 +180,7 @@ export function Bag() {
                   aria-label={"Remove " + p.name}
                   onClick={() => {
                     dispatch({ type: "edit", line: l, change: { qty: 0 } });
-                    notify(p.name + " removed", () =>
-                      dispatch({ type: "add", line: l }),
-                    );
+                    notify(p.name + " removed", () => restoreLine(l));
                   }}
                 >
                   <Trash2 size={18} />

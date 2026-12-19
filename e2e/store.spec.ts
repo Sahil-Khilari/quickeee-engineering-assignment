@@ -174,6 +174,25 @@ test.describe("mobile gallery", () => {
     await expect(page.locator(".bagLink b")).toHaveText("0");
   });
 });
+test("undo restores an item and its newly eligible coupon", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const buttons = page.locator("article .primary");
+  await buttons.first().click();
+  await buttons.nth(1).click();
+  await page.locator(".bagLink").click();
+  await page.locator(".couponLink a").click();
+  await page.locator(".offer .primary").first().click();
+  await expect(page.locator(".couponLink")).toContainText("ART15");
+  const total = await page.locator(".total span").innerText();
+  await btn(page, "Remove Kyoto").click();
+  await expect(page.locator(".couponLink")).toContainText("Apply coupon");
+  await expect(btn(page, "Undo")).toBeVisible({ timeout: 1800 });
+  await btn(page, "Undo").click();
+  await expect(page.locator(".couponLink")).toContainText("ART15");
+  await expect(page.locator(".total span")).toHaveText(total);
+});
 test("catalogue filters, search, saved and sorting", async ({ page }) => {
   await page.goto("/");
   const cards = page.locator("article");

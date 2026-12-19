@@ -98,7 +98,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       last.current.lines !== bag.lines &&
       bag.lines.length
     )
-      notify("Offer removed. Minimum spend no longer met.");
+      setNotice((current) =>
+        current?.undo
+          ? { ...current, text: current.text + ". Offer removed." }
+          : { text: "Offer removed. Minimum spend no longer met." },
+      );
     last.current = bag;
     try {
       localStorage.setItem("prints", JSON.stringify(bag));
