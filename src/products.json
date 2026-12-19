@@ -1,0 +1,130 @@
+[
+  {
+    "id": 1,
+    "name": "Solar Drift",
+    "brand": "Forma Press",
+    "category": "Abstract",
+    "price": 599,
+    "mrp": 799
+  },
+  {
+    "id": 2,
+    "name": "Kyoto",
+    "brand": "Eastbound",
+    "category": "Travel",
+    "price": 799,
+    "mrp": 999
+  },
+  {
+    "id": 3,
+    "name": "Slow Down",
+    "brand": "Studio Type",
+    "category": "Typography",
+    "price": 499,
+    "mrp": 699
+  },
+  {
+    "id": 4,
+    "name": "Wild Fig",
+    "brand": "Herbarium",
+    "category": "Botanical",
+    "price": 649,
+    "mrp": 899
+  },
+  {
+    "id": 5,
+    "name": "Blue Hour",
+    "brand": "Forma Press",
+    "category": "Abstract",
+    "price": 899,
+    "mrp": 1199
+  },
+  {
+    "id": 6,
+    "name": "Goa",
+    "brand": "Eastbound",
+    "category": "Travel",
+    "price": 549,
+    "mrp": 799
+  },
+  {
+    "id": 7,
+    "name": "Good Things",
+    "brand": "Studio Type",
+    "category": "Typography",
+    "price": 699,
+    "mrp": 899
+  },
+  {
+    "id": 8,
+    "name": "Golden Bloom",
+    "brand": "Herbarium",
+    "category": "Botanical",
+    "price": 749,
+    "mrp": 999
+  },
+  {
+    "id": 9,
+    "name": "Orbit",
+    "brand": "Forma Press",
+    "category": "Abstract",
+    "price": 999,
+    "mrp": 1499
+  },
+  {
+    "id": 10,
+    "name": "Jaipur",
+    "brand": "Eastbound",
+    "category": "Travel",
+    "price": 799,
+    "mrp": 1299
+  },
+  {
+    "id": 11,
+    "name": "Make Waves",
+    "brand": "Studio Type",
+    "category": "Typography",
+    "price": 599,
+    "mrp": 899
+  },
+  {
+    "id": 12,
+    "name": "Palm Study",
+    "brand": "Herbarium",
+    "category": "Botanical",
+    "price": 499,
+    "mrp": 799
+  },
+  {
+    "id": 13,
+    "name": "Interlude",
+    "brand": "Forma Press",
+    "category": "Abstract",
+    "price": 849,
+    "mrp": 1099
+  },
+  {
+    "id": 14,
+    "name": "Manali",
+    "brand": "Eastbound",
+    "category": "Travel",
+    "price": 949,
+    "mrp": 1299
+  },
+  {
+    "id": 15,
+    "name": "Play More",
+    "brand": "Studio Type",
+    "category": "Typography",
+    "price": 449,
+    "mrp": 599
+  },
+  {
+    "id": 16,
+    "name": "Night Lily",
+    "brand": "Herbarium",
+    "category": "Botanical",
+    "price": 899,
+    "mrp": 1199
+  }
+]
