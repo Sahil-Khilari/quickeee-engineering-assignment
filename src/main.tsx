@@ -7,6 +7,8 @@ import '@fontsource-variable/space-grotesk'
 import './style.css'
 import {Catalogue} from './Catalogue'
 import {Bag,Coupons} from './Bag'
+import {Checkout} from './Checkout'
+import {Success} from './Success'
 import {StoreProvider,useShop} from './store'
 function App(){
  const {bill}=useShop()
@@ -25,6 +27,8 @@ function App(){
  <Routes>
  <Route path="/" element={<Catalogue/>}/>
  <Route path="/bag" element={<Bag/>}/>
+ <Route path="/checkout" element={bill.count?<Checkout/>:<Navigate to="/bag" replace/>}/>
+ <Route path="/success" element={<Success/>}/>
  <Route path="/coupons" element={bill.count?<Coupons/>:<Navigate to="/bag" replace/>}/>
  <Route path="*" element={<Navigate to="/" replace/>}/>
  </Routes></div>
