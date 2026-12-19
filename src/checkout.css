@@ -43,8 +43,82 @@ details p {
   font-size: 14px;
   font-weight: 600;
 }
-.span {
+.addressForm {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: start;
+}
+.addressForm label {
+  grid-column: span 2;
+}
+.addressForm .name,
+.addressForm .phone {
+  grid-column: span 3;
+}
+.addressForm .street,
+.addressActions {
   grid-column: 1/-1;
+}
+.addressForm input {
+  width: 100%;
+  background: var(--paper);
+}
+.addressForm input:focus {
+  background: white;
+}
+.addressForm input[aria-invalid="true"] {
+  border-color: #ab2515;
+}
+.addressForm .error {
+  margin: 0;
+  font-size: 13px;
+}
+.addressActions {
+  border-top: 1px solid var(--line);
+  margin-top: 4px;
+  padding-top: 18px;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  scroll-margin-bottom: 165px;
+}
+.addressActions button {
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 8px;
+  font-size: 15px;
+  white-space: nowrap;
+  scroll-margin-bottom: 165px;
+}
+.addressActions button[type="button"] {
+  border: 1px solid var(--line);
+}
+.addressActions button[type="button"]:hover {
+  background: var(--paper);
+}
+@media (max-width: 580px) {
+  .addressForm {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 10px;
+  }
+  .addressForm .name,
+  .addressForm .phone,
+  .addressForm .city {
+    grid-column: 1/-1;
+  }
+  .addressForm .state,
+  .addressForm .pin {
+    grid-column: span 1;
+  }
+  .addressActions button {
+    padding: 0 12px;
+    font-size: 14px;
+  }
+  .addressActions button[type="button"] {
+    flex: 1;
+  }
+  .addressActions .primary {
+    flex: 2;
+  }
 }
 .payments > p {
   color: var(--muted);
@@ -127,25 +201,6 @@ summary {
   cursor: pointer;
   font-weight: 650;
 }
-.processing {
-  position: fixed;
-  inset: 0;
-  background: #faf9f5ee;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 16px;
-  font-weight: 650;
-  z-index: 10;
-}
-.processing svg {
-  animation: spin 1s infinite linear;
-}
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
 @media (max-width: 820px) {
   .checkout {
     padding-bottom: 190px;
@@ -176,6 +231,12 @@ summary {
   }
   .paybar button {
     margin: 0;
+  }
+  .paybar[data-editing="true"] button {
+    display: none;
+  }
+  .paybar[data-editing="true"] summary {
+    padding: 6px 0;
   }
   .paybar p {
     margin: 0 0 8px;

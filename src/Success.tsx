@@ -16,8 +16,14 @@ export function Success() {
     });
   return (
     <main className="shopping narrow success">
-      <div className="mark">
-        <Check size={40} />
+      <div className="mark" aria-hidden="true">
+        <div className="proof">
+          <Print id={order.lines[0].id} decorative />
+        </div>
+        <span className="stamp">
+          <Check size={30} strokeWidth={3} />
+        </span>
+        <span className="rays" />
       </div>
       <h1>{cod ? "Order confirmed" : "Payment successful"}</h1>
       <p>

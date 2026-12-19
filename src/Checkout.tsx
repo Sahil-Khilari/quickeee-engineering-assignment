@@ -7,13 +7,14 @@ import {
   Banknote,
   MapPin,
   LockKeyhole,
-  LoaderCircle,
+  Check,
   CalendarDays,
 } from "lucide-react";
 import { useShop } from "./store";
 import { money, product, key } from "./shop";
 import { Heading, Summary } from "./Bag";
 import { Print } from "./Print";
+import { PrintPress } from "./PrintPress";
 import {
   addressError,
   addressLabels,
@@ -56,6 +57,11 @@ function AddressPanel({
   const [index, setIndex] = useState(0);
   const [draft, setDraft] = useState(blank);
   const [errors, setErrors] = useState(false);
+  const panel = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (editing && window.matchMedia("(max-width: 820px)").matches)
+      panel.current?.scrollIntoView({ block: "start" });
+  }, [editing]);
   const current = addresses[index];
   function save() {
     if (fields.some((k) => addressError(k, draft[k]))) return setErrors(true);
@@ -74,9 +80,14 @@ function AddressPanel({
     onEdit(true);
   }
   return (
-    <section className="panel address">
+    <section className="panel address" ref={panel}>
       <h2>
-        <MapPin size={22} /> Delivery address
+        <MapPin size={22} />{" "}
+        {editing
+          ? editingNew
+            ? "Add address"
+            : "Edit address"
+          : "Delivery address"}
       </h2>
       {editing ? (
         <form
@@ -84,26 +95,33 @@ function AddressPanel({
             e.preventDefault();
             save();
           }}
-          className="fields"
+          className="fields addressForm"
           autoComplete="off"
         >
           {fields.map((k) => (
-            <label key={k} className={k === "street" ? "span" : ""}>
+            <label key={k} className={k}>
               {addressLabels[k]}
               <input
+                aria-invalid={errors && !!addressError(k, draft[k])}
+                autoFocus={k === "name"}
                 value={draft[k]}
                 inputMode={k === "pin" || k === "phone" ? "numeric" : "text"}
                 onChange={(e) => setDraft({ ...draft, [k]: e.target.value })}
               />
-              {errors && (
+              {errors && addressError(k, draft[k]) && (
                 <small className="error">{addressError(k, draft[k])}</small>
               )}
             </label>
           ))}
-          <button className="primary">Save address</button>
-          <button type="button" onClick={() => onEdit(false)}>
-            Cancel
-          </button>
+          <div className="addressActions">
+            <button type="button" onClick={() => onEdit(false)}>
+              Cancel
+            </button>
+            <button type="submit" className="primary">
+              <Check size={17} />
+              Save address
+            </button>
+          </div>
         </form>
       ) : (
         <>
@@ -292,7 +310,7 @@ export function Checkout() {
       }
       complete(label, day + " · " + slot + " IST");
       navigate("/success", { replace: true });
-    }, 1200);
+    }, 2100);
   }
   const content: Record<Method, ReactNode> = {
     UPI: (
@@ -467,15 +485,17 @@ export function Checkout() {
             ))}
           </div>
           <Summary />
-          <div className="paybar">
-            <details className="mobileSummary">
+          <div className="paybar" data-editing={editing}>
+            <details className="mobileSummary" key={String(editing)}>
               <summary>
-                {bill.count} {bill.count === 1 ? "print" : "prints"} · View
-                price breakdown
+                {editing
+                  ? money(bill.total)
+                  : bill.count + (bill.count === 1 ? " print" : " prints")}{" "}
+                · View price breakdown
               </summary>
               <Summary />
             </details>
-            {failed && (
+            {failed && !editing && (
               <p role="alert">
                 Payment declined. Your bag is safe. Try demo@upi or another
                 method.
@@ -495,11 +515,12 @@ export function Checkout() {
           </div>
         </aside>
       </div>
-      {busy && (
-        <div className="processing" role="status">
-          <LoaderCircle size={42} />
-          Processing mock order…
-        </div>
+      {busy && bag.lines.length > 0 && (
+        <PrintPress
+          id={bag.lines[0].id}
+          amount={bill.total}
+          cod={method === "Cash on delivery"}
+        />
       )}
     </main>
   );

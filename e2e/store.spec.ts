@@ -276,6 +276,69 @@ for (const method of ["Card", "UPI", "Cash on delivery", "Net banking"]) {
     await expect(page.locator(".empty")).toBeVisible();
   });
 }
+for (const width of [360, 1280]) {
+  test(
+    "address actions share a row and coupon savings match at " + width,
+    async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await add(page);
+      const coupon = page.locator(".couponLink a");
+      await expect(coupon).toBeInViewport();
+      await expect(coupon).toContainText("Save up to ₹100");
+      await coupon.click();
+      await btn(page, "Save ₹100").click();
+      await expect(coupon).toContainText("You saved ₹100");
+      await btn(page, "Remove").click();
+      await expect(coupon).toContainText("Apply coupon");
+      await page.getByText("Checkout", { exact: true }).click();
+      await btn(page, "Change").click();
+      const save = btn(page, "Save address"),
+        cancel = btn(page, "Cancel");
+      const a = await save.boundingBox(),
+        b = await cancel.boundingBox();
+      expect(a!.y).toBe(b!.y);
+      expect(a!.height).toBe(b!.height);
+      expect(a!.x + a!.width).toBeLessThanOrEqual(width);
+      if (width === 360)
+        expect(a!.y + a!.height).toBeLessThan(
+          (await page.locator(".paybar").boundingBox())!.y,
+        );
+      await page.getByLabel("Full name").fill("Test Change");
+      await cancel.click();
+      await expect(page.locator(".address")).toContainText("Aarav Shah");
+      await btn(page, "Change").click();
+      await page.getByLabel("Full name").fill("Test Change");
+      await save.click();
+      await expect(page.locator(".address")).toContainText("Test Change");
+    },
+  );
+}
+test("the press shows the selected print and respects reduced motion", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await add(page);
+  await page.getByText("Checkout", { exact: true }).click();
+  await btn(page, "PhonePe").click();
+  await page.locator(".paybar button").click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toContainText("₹648");
+  await expect(dialog.locator(".paperSheet")).toHaveCSS(
+    "animation-name",
+    "none",
+  );
+  await expect(dialog.locator(".print")).toHaveAttribute(
+    "aria-label",
+    "Solar Drift print",
+  );
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeVisible();
+  await expect(page.locator(".proof .print")).toHaveAttribute(
+    "aria-label",
+    "Solar Drift print",
+  );
+  await expect(page.locator(".stamp")).toBeVisible();
+});
 test("large order, address errors and switching addresses", async ({
   page,
 }) => {

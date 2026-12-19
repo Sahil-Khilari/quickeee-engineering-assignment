@@ -48,6 +48,8 @@ function lastOrder() {
     const o = JSON.parse(sessionStorage.getItem("receipt") || "null");
     if (
       o?.id &&
+      Array.isArray(o.lines) &&
+      o.lines.length > 0 &&
       typeof o.amount === "number" &&
       restore(JSON.stringify(o)).lines.length === o.lines.length
     )

@@ -1,0 +1,169 @@
+.processing {
+  color: var(--ink);
+  border: 0;
+  background: transparent;
+  padding: 16px;
+  width: min(95vw, 420px);
+  max-width: 100%;
+  text-align: center;
+  overflow: visible;
+}
+.processing::backdrop {
+  background: radial-gradient(ellipse at center, #fff6e9 0%, #faf9f5f7 72%);
+  backdrop-filter: blur(8px);
+}
+.processing h2 {
+  font-size: clamp(23px, 5vw, 30px);
+}
+#pressAmount {
+  margin: 10px 0 0;
+  color: var(--muted);
+}
+.press {
+  position: relative;
+  width: 220px;
+  height: 265px;
+  margin: 0 auto 12px;
+  filter: drop-shadow(0 12px 10px #5b34151a);
+}
+.paperTray {
+  position: absolute;
+  top: 0;
+  left: 40px;
+  width: 140px;
+  height: 64px;
+  border-radius: 6px;
+  background: #292924;
+  padding: 5px;
+}
+.paperTray::after {
+  content: "";
+  display: block;
+  width: 108px;
+  height: 64px;
+  margin: 5px auto;
+  background: linear-gradient(#fff, #eee4cf);
+  animation: feed 1.7s 0.18s both;
+}
+.machine {
+  position: absolute;
+  inset: 36px 0 auto;
+  height: 84px;
+  border-radius: 18px 18px 12px 12px;
+  background: linear-gradient(#ff673c, #ef471d 78%, #da3714 79%);
+  box-shadow:
+    inset 0 2px #ff9767,
+    0 4px #9e2e15;
+}
+.pressBrand {
+  position: absolute;
+  left: 15px;
+  top: 17px;
+  display: flex;
+  align-items: center;
+  font:
+    750 21px "Space Grotesk Variable",
+    sans-serif;
+  letter-spacing: -0.075em;
+}
+.inkDots {
+  display: flex;
+  position: absolute;
+  right: 20px;
+  top: 26px;
+  gap: 5px;
+}
+.inkDots i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffe175;
+  animation: blink 0.75s infinite alternate;
+}
+.inkDots i:nth-child(2) {
+  background: #fff1d3;
+  animation-delay: 0.2s;
+}
+.inkDots i:nth-child(3) {
+  background: #203c35;
+  animation-delay: 0.4s;
+}
+.roller {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 56px;
+  height: 14px;
+  background: #25211a;
+  border-radius: 8px;
+  box-shadow:
+    0 2px #f97e4d,
+    inset 0 4px #151410;
+}
+.paperSlot {
+  position: absolute;
+  top: 99px;
+  left: 0;
+  width: 100%;
+  height: 162px;
+  overflow: hidden;
+}
+.paperSheet {
+  width: 106px;
+  margin: auto;
+  background: white;
+  padding: 8px 6px 10px;
+  animation: printSheet 1.6s 0.14s cubic-bezier(0.2, 0.5, 0.4, 1) both;
+  box-shadow: 0 6px 10px #281a1533;
+}
+.paperSheet .print {
+  width: 100%;
+  display: block;
+}
+.paperSlot::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 57px;
+  width: 106px;
+  height: 18px;
+  background: linear-gradient(#23161070, transparent);
+}
+@keyframes printSheet {
+  0% {
+    transform: translateY(-100%);
+  }
+  32%,
+  39% {
+    transform: translateY(-62%);
+  }
+  67%,
+  73% {
+    transform: translateY(-23%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes feed {
+  to {
+    transform: translateY(28px);
+  }
+}
+@keyframes blink {
+  to {
+    opacity: 0.35;
+  }
+}
+@media (max-height: 450px) {
+  .press {
+    transform: scale(0.62);
+    margin: -48px auto -40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .paperTray::after {
+    animation: none;
+  }
+}

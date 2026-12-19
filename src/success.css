@@ -3,15 +3,74 @@
   padding-top: 24px;
 }
 .mark {
+  isolation: isolate;
+  position: relative;
+  width: 88px;
+  margin: 0 auto 32px;
+}
+.proof {
+  padding: 5px;
+  background: white;
+  box-shadow:
+    0 0 0 1px #0001,
+    0 6px 16px #351d1026;
+  transform: rotate(-8deg);
+  animation: tilt 0.42s ease-out;
+}
+.proof .print {
+  display: block;
+  width: 100%;
+}
+@keyframes tilt {
+  from {
+    transform: translateY(-14px) rotate(0deg);
+  }
+}
+.stamp {
   display: grid;
   place-items: center;
-  width: 76px;
-  height: 76px;
-  margin: 0 auto 20px;
-  background: #dcead8;
-  color: var(--green);
+  position: absolute;
+  bottom: -10px;
+  right: -20px;
+  height: 54px;
+  width: 54px;
+  background: var(--green);
   border-radius: 50%;
-  animation: confirm 0.55s ease-out;
+  color: white;
+  border: 4px solid var(--paper);
+  box-shadow: 0 4px 8px #0001;
+  animation: confirm 0.45s 0.28s both;
+}
+.rays {
+  opacity: 0;
+  position: absolute;
+  inset: -25px -44px;
+  z-index: -1;
+  background: repeating-conic-gradient(
+    from 8deg,
+    var(--red) 0deg 2deg,
+    transparent 2deg 24deg
+  );
+  mask-image: radial-gradient(
+    closest-side,
+    transparent 78%,
+    black 79% 94%,
+    transparent 95%
+  );
+  animation: burst 0.72s 0.34s both;
+}
+@keyframes burst {
+  from {
+    transform: scale(0.55);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.4);
+    opacity: 0;
+  }
 }
 @keyframes confirm {
   0% {
@@ -84,6 +143,7 @@
 }
 @media print {
   .finish,
+  .mark,
   .bagLink,
   .shipping {
     display: none;
