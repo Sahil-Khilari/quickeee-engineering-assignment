@@ -1,0 +1,6 @@
+{
+  "name":"offprint","private":true,"type":"module",
+  "scripts":{"dev":"vite","build":"tsc && vite build","preview":"vite preview","test":"vitest run src","e2e":"playwright test"},
+  "dependencies":{"react":"^19","react-dom":"^19","react-router-dom":"^7","lucide-react":"^0.577.0","@fontsource-variable/dm-sans":"^5","@fontsource-variable/space-grotesk":"^5"},
+  "devDependencies":{"typescript":"^5.9","@types/react":"^19","@types/react-dom":"^19","vite":"^7","vitest":"^4","@playwright/test":"^1.56","prettier":"^3"}
+}
