@@ -1,8 +1,8 @@
 # Offprint
 
-An independent art print shop built for the Quickeee engineering assignment by Sahil Khilari. Pick a print and size, compare coupons, and place a simulated order. All sixteen posters are drawn locally with SVG.
+An independent art print shop built for the Quickeee engineering assignment by Sahil Khilari. Pick a print and size, compare coupons, and place a simulated order. The catalogue combines twelve SVG designs with four illustrated typography prints served as local WebP files.
 
-[Open the live shop](https://offprint-sahil-khilari.vercel.app/) · [Download the 86-second demo](https://raw.githubusercontent.com/Sahil-Khilari/quickeee-engineering-assignment/main/docs/walkthrough.mp4) · [Design decisions](docs/decisions.md) · [All screenshots](docs/screenshots)
+[Open the live shop](https://offprint-sahil-khilari.vercel.app/) · [Download the demo](https://raw.githubusercontent.com/Sahil-Khilari/quickeee-engineering-assignment/main/docs/walkthrough.mp4) · [Design decisions](docs/decisions.md) · [All screenshots](docs/screenshots)
 
 ![Offprint catalogue](docs/screenshots/desktop-01-catalogue.png)
 
@@ -32,7 +32,7 @@ The submitted build passed 7 unit tests and 22 Playwright tests. All 22 browser 
 
 ## Try the flow
 
-Hover over a print for 2.5 seconds to cycle through its front, room and angled desk views. Tap, swipe or use the left and right arrow keys to choose a view. Reduced motion disables automatic cycling. The two styled settings are generated mockups with the original SVG placed on top.
+Hover over a print for 2.5 seconds to cycle through its front, room and angled desk views. Tap, swipe or use the left and right arrow keys to choose a view. Reduced motion disables automatic cycling. The two styled settings are generated mockups with the original artwork placed on top.
 
 1. Select A3 on Solar Drift, add it and add Kyoto at A4. Refresh to check persistence.
 2. Open the bag. ₹898.50 + ₹799 gives ₹1,697.50 with free delivery.
