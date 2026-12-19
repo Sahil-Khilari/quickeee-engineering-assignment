@@ -1,5 +1,9 @@
 import type { ReactNode } from "react";
 import { product } from "./shop";
+import slowDown from "./art/slow-down.webp";
+import goodThings from "./art/good-things.webp";
+import makeWaves from "./art/make-waves.webp";
+import playMore from "./art/play-more.webp";
 const ink = "#172427",
   cream = "#fff1ce",
   red = "#f44520",
@@ -299,68 +303,18 @@ function abstract(id: number) {
     </>
   );
 }
-function type(id: number) {
-  const [bg, fg, word, second] = (
-    {
-      3: ["#ffd347", ink, "SLOW", "DOWN"],
-      7: ["#f3adbe", "#ac1a28", "GOOD", "THINGS"],
-      11: [blue, cream, "MAKE", "WAVES"],
-      15: [red, "#fff4d0", "PLAY", "MORE"],
-    } as Record<number, string[]>
-  )[id];
-  return (
-    <>
-      <rect width="400" height="560" fill={bg} />
-      <g
-        fill={fg}
-        fontFamily="Arial Black,Arial,sans-serif"
-        fontWeight="1000"
-        fontSize="160"
-        letterSpacing="-10"
-      >
-        <text x="193" y="158" textLength="350" lengthAdjust="spacingAndGlyphs">
-          {word}
-        </text>
-        <text x="193" y="524" textLength="350" lengthAdjust="spacingAndGlyphs">
-          {second}
-        </text>
-      </g>
-      <g transform="translate(200 279) rotate(-14)">
-        {id === 3 ? (
-          <>
-            <ellipse
-              rx="119"
-              ry="99"
-              stroke={fg}
-              strokeWidth="12"
-              fill="none"
-            />
-            <path
-              d="M-71 8Q0 121 71 8M-33-60V-13M33-60V-13"
-              stroke={fg}
-              strokeWidth="14"
-              fill="none"
-            />
-          </>
-        ) : (
-          repeat(14, (i) => (
-            <ellipse
-              rx={id === 11 ? 165 : 124}
-              ry="42"
-              transform={`rotate(${i * (id === 11 ? 3 : 13)})`}
-              stroke={fg}
-              strokeWidth="5"
-              fill={id === 15 ? fg : "none"}
-            />
-          ))
-        )}
-      </g>
-    </>
-  );
+const lettering: Record<number, string> = {
+  3: slowDown,
+  7: goodThings,
+  11: makeWaves,
+  15: playMore,
+};
+function typography(id: number) {
+  return <image href={lettering[id]} width="400" height="560" />;
 }
 const renderers: Record<string, (id: number) => ReactNode> = {
   Abstract: abstract,
-  Typography: type,
+  Typography: typography,
   Travel: landscape,
   Botanical: leaves,
 };
